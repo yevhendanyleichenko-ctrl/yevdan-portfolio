@@ -1,0 +1,226 @@
+---
+// index.astro
+import Layout from '../layouts/Layout.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { getCollection } from 'astro:content';
+
+const allCases = await getCollection('cases');
+const featuredCases = allCases.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const techCategories = [
+  {
+    title: "Core Automation & AI",
+    skills: ["n8n (Self-hosted)", "OpenAI API", "Claude API", "Gemini", "MCP Agents", "LangChain", "Vector DBs"]
+  },
+  {
+    title: "CRM, Email & Operations",
+    skills: ["HubSpot", "Pipedrive", "Google Workspace", "Slack API", "Telegram Bots", "Airtable"]
+  },
+  {
+    title: "Engineering & Infrastructure",
+    skills: ["JavaScript / TypeScript", "Python", "Cloudflare Pages & Workers", "Docker / Linux VPS", "Git / GitHub", "REST APIs / Webhooks"]
+  }
+];
+
+const services = [
+  {
+    icon: "🤖",
+    title: "AI Agents & Autonomous Pipelines",
+    description: "Custom multi-agent workflows, voice agents, and LLM classifiers that ingest unstructured documents, enforce schema validation, and execute multi-step business decisions."
+  },
+  {
+    icon: "📈",
+    title: "Sales & CRM Revenue Operations",
+    description: "End-to-end lead enrichment, OSINT qualification, instant routing, and automated calendar scheduling that accelerate inbound deal velocity and eliminate data entry."
+  },
+  {
+    icon: "⚡",
+    title: "Internal Ops & HR Automation",
+    description: "Self-healing operational pipelines: automated applicant screening, Slack/Telegram approval hubs, invoice reconciliation, and real-time error alerting systems."
+  }
+];
+---
+
+<Layout
+  title="AI Workflow Architect & Automation Engineer"
+  description="I design and deploy resilient AI agent systems, CRM pipelines, and custom n8n workflows that eliminate manual operations for B2B teams."
+>
+  <!-- BLOCK 1: HERO SECTION -->
+  <section class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-zinc-200/80 dark:border-dark-border/80">
+    <!-- Glow background effect -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-6">
+        <!-- Status badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Available for Full-time Roles & High-Impact Freelance</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1]">
+          AI Workflow Architect & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">Automation Engineer</span>.
+        </h1>
+
+        <!-- Value Prop -->
+        <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          I build resilient, self-healing AI agent systems, CRM revenue pipelines, and custom n8n automations that eliminate manual bottlenecks for high-growth B2B teams.
+        </p>
+
+        <!-- Dual CTA Buttons -->
+        <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <!-- Primary: For Clients -->
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 shadow-md hover:shadow-emerald-500/25 transition-all text-sm active:scale-98"
+          >
+            <span>Book a Process Audit / Automate Workflow</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <!-- Secondary: For Recruiters / CTOs -->
+          <a
+            href="/cv"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200 dark:border-dark-border transition-all text-sm active:scale-98"
+          >
+            <span>Explore Case Studies & CV</span>
+            <svg class="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 2: TECH STACK & ECOSYSTEM -->
+  <section class="py-14 border-b border-zinc-200/80 dark:border-dark-border/80 bg-zinc-50/50 dark:bg-dark-card/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-semibold">
+          Engineered With Modern Technology Stack
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {techCategories.map((cat) => (
+          <div class="p-5 rounded-xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-200 font-sans">{cat.title}</h3>
+            <div class="flex flex-wrap gap-1.5">
+              {cat.skills.map((skill) => (
+                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-dark-border">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 3: WHAT I SOLVE -->
+  <section id="services" class="py-20 border-b border-zinc-200/80 dark:border-dark-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-2xl space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Core Expertise</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          What I Solve for B2B Operations
+        </h2>
+        <p class="text-zinc-600 dark:text-zinc-400 text-base">
+          I don't just connect API endpoints — I build business-critical automation engines with structured validation, strict error handling, and clear ROI.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {services.map((item) => (
+          <div class="p-7 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border hover:border-emerald-500/40 transition-all space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-2xl flex items-center justify-center">
+              {item.icon}
+            </div>
+            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">{item.title}</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 4: FEATURED CASE STUDIES -->
+  <section id="cases" class="py-20 border-b border-zinc-200/80 dark:border-dark-border/80 bg-zinc-50/40 dark:bg-dark-card/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Verified Case Studies</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Real Systems. Measured ROI.
+          </h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-sm">
+            Interactive blueprints and architectures tested in live environments.
+          </p>
+        </div>
+
+        <a
+          href="/cases"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors"
+        >
+          <span>Browse All Case Studies</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {featuredCases.map((c) => (
+          <CaseCard caseItem={c} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 5: ABOUT & ENGINEERING APPROACH -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Engineering Philosophy</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+            Why Architecture & Reliability Matter More Than "Just Connecting Apps"
+          </h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Anyone can connect two SaaS apps with basic webhooks. When systems handle sensitive candidate records, payment data, or high-volume sales leads, reliability becomes the real metric.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-zinc-600 dark:text-zinc-300 font-mono">
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-500">✓</span> Zero-trust input sanitization & prompt defense
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-500">✓</span> Automated Slack / Telegram failure alerting
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-500">✓</span> Human-in-the-loop decision points before write actions
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-500">✓</span> Version control & Git-backed deployments
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <a
+            href="/cv"
+            class="w-full py-3 px-5 rounded-xl font-semibold text-center text-sm text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+          >
+            Read Full CV & Skills Matrix
+          </a>
+          <a
+            href="https://github.com/yevdan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-5 rounded-xl font-semibold text-center text-sm text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-dark-border hover:border-emerald-500/50 transition-colors"
+          >
+            Inspect GitHub Commits
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

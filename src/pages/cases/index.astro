@@ -1,0 +1,90 @@
+---
+// cases/index.astro
+import Layout from '../../layouts/Layout.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { getCollection } from 'astro:content';
+
+const allCases = await getCollection('cases');
+const sortedCases = allCases.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const categories = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'internal-ops', label: 'HR & Internal Ops' },
+  { id: 'ai-agents', label: 'AI Agents & LLMs' },
+  { id: 'voice-ai', label: 'Voice AI' },
+  { id: 'crm-revops', label: 'CRM & RevOps' },
+];
+---
+
+<Layout
+  title="Case Studies & AI Architecture Blueprints"
+  description="Explore production case studies, workflow diagrams, and measured ROI metrics across HR screening, AI voice agents, and CRM revenue pipelines."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-12">
+    <!-- Header -->
+    <div class="max-w-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+        <span>Architectural Portfolio</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Engineered Automations & AI Pipelines
+      </h1>
+      <p class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
+        Detailed technical breakdowns of live systems, node architectures, security mechanisms, and verified business results.
+      </p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="filter-buttons">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-category={cat.id}
+          class={`filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+            idx === 0
+              ? 'bg-zinc-900 text-white dark:bg-emerald-500 dark:text-zinc-950 font-semibold shadow-sm'
+              : 'bg-zinc-100 text-zinc-600 dark:bg-dark-card dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 border border-zinc-200 dark:border-dark-border'
+          }`}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Cases Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="cases-grid">
+      {sortedCases.map((c) => (
+        <div class="case-card-wrapper" data-category={c.data.category}>
+          <CaseCard caseItem={c} />
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<script is:inline>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const wrappers = document.querySelectorAll('.case-card-wrapper');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-category');
+
+      // Update button styles
+      buttons.forEach(b => {
+        b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-zinc-100 text-zinc-600 dark:bg-dark-card dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 border border-zinc-200 dark:border-dark-border';
+      });
+      btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-zinc-900 text-white dark:bg-emerald-500 dark:text-zinc-950 font-semibold shadow-sm';
+
+      // Filter cards
+      wrappers.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (selected === 'all' || cardCat === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

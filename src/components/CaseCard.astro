@@ -1,0 +1,71 @@
+---
+// CaseCard.astro
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  caseItem: CollectionEntry<'cases'>;
+}
+
+const { caseItem } = Astro.props;
+const { data, slug } = caseItem;
+
+const categoryColors: Record<string, string> = {
+  'ai-agents': 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20',
+  'crm-revops': 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+  'internal-ops': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+  'voice-ai': 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+};
+
+const badgeColor = categoryColors[data.category] || 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+---
+
+<article class="group relative rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5 flex flex-col justify-between overflow-hidden">
+  <div class="p-6 sm:p-7 space-y-4">
+    <!-- Header: Category + Impact Highlight -->
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-medium border ${badgeColor}`}>
+        {data.categoryLabel}
+      </span>
+      {data.impactMetrics?.[0] && (
+        <span class="inline-flex items-center gap-1 text-xs font-bold font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+          ⚡ {data.impactMetrics[0].value}
+        </span>
+      )}
+    </div>
+
+    <!-- Title & Description -->
+    <div>
+      <h3 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-500 transition-colors">
+        <a href={`/cases/${slug}`} class="focus:outline-none">
+          <span class="absolute inset-0" aria-hidden="true"></span>
+          {data.title}
+        </a>
+      </h3>
+      <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+        {data.metaDescription}
+      </p>
+    </div>
+
+    <!-- Tech Stack Tags -->
+    <div class="pt-2 flex flex-wrap gap-1.5">
+      {data.techStack.slice(0, 4).map((tech) => (
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200 dark:border-dark-border">
+          {tech}
+        </span>
+      ))}
+      {data.techStack.length > 4 && (
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono text-zinc-400 dark:text-zinc-500">
+          +{data.techStack.length - 4} more
+        </span>
+      )}
+    </div>
+  </div>
+
+  <!-- Bottom CTA bar -->
+  <div class="px-6 py-4 bg-zinc-50/80 dark:bg-dark-bg/60 border-t border-zinc-100 dark:border-dark-border flex items-center justify-between text-xs font-semibold text-zinc-600 dark:text-zinc-400 group-hover:text-emerald-500 transition-colors">
+    <span>View Architecture & Case Study</span>
+    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+    </svg>
+  </div>
+</article>

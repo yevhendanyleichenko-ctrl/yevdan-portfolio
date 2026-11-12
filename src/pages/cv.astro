@@ -1,0 +1,153 @@
+---
+// cv.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Yevhen Danyleichenko | Curriculum Vitae (CV) & Skills Matrix"
+  description="CV and technical skills matrix of Yevhen Danyleichenko: AI Workflow Architect & Automation Engineer specializing in self-hosted n8n pipelines, LLM agents, and CRM integrations."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-12">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-dark-border">
+      <div class="space-y-2">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Yevhen Danyleichenko
+        </h1>
+        <p class="text-lg font-mono text-emerald-600 dark:text-emerald-400">
+          AI Workflow Architect & Automation Engineer
+        </p>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400">
+          Kyiv, Ukraine (Remote Worldwide) • yevhendanyleichenko@gmail.com
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          href="/#contact"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 transition-all shadow-sm"
+        >
+          <span>Get in Touch</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a
+          href="https://github.com/yevdan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-dark-border transition-all"
+        >
+          <span>GitHub Profile</span>
+          <svg class="w-4 h-4 opacity-60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <section class="space-y-4">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+        Professional Summary
+      </h2>
+      <p class="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+        Engineering-oriented Automation Architect focused on production-grade business process automation, AI agent orchestration, and revenue infrastructure. Specializing in self-hosted n8n infrastructure, multi-model LLM pipelines (OpenAI, Claude, Gemini), and strict zero-trust data sanitization. Proven track record in eliminating manual operations across recruitment, customer support, and sales workflows with measurable business ROI.
+      </p>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section class="space-y-6">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+        Core Competencies & Skills Matrix
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span>⚙️ Automation & AI Orchestration</span>
+          </h3>
+          <ul class="text-sm text-zinc-600 dark:text-zinc-400 space-y-2">
+            <li>• <strong>n8n:</strong> Advanced self-hosted setup, custom sub-workflows, Error Trigger patterns, LangChain agents, AI tools.</li>
+            <li>• <strong>AI Models:</strong> OpenAI (GPT-4o, structured outputs), Anthropic Claude API, Google Gemini, MCP (Model Context Protocol).</li>
+            <li>• <strong>AI Techniques:</strong> RAG architectures, prompt injection defense, document OCR & parsing, dynamic slot generation.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span>💻 Software Engineering & Cloud</span>
+          </h3>
+          <ul class="text-sm text-zinc-600 dark:text-zinc-400 space-y-2">
+            <li>• <strong>Languages:</strong> JavaScript (ESNext), TypeScript, Node.js, Python, SQL, HTML5/CSS3.</li>
+            <li>• <strong>Cloud & Hosting:</strong> Cloudflare (Pages, Workers, R2, DNS, Turnstile), Linux VPS, Docker.</li>
+            <li>• <strong>DevOps & Tooling:</strong> Git/GitHub version control, pre-commit security hooks, REST APIs, Webhook architecture.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span>🔌 SaaS & API Integrations</span>
+          </h3>
+          <ul class="text-sm text-zinc-600 dark:text-zinc-400 space-y-2">
+            <li>• <strong>Messaging & Alerts:</strong> Slack API (Block Kit, interactive 1-click webhooks), Telegram Bot API.</li>
+            <li>• <strong>Workspaces:</strong> Google Workspace (Gmail OAuth2, Sheets API, Drive API, Calendar API).</li>
+            <li>• <strong>CRM & ATS:</strong> HubSpot, Pipedrive, Notion API, Airtable, GitHub REST API OSINT.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span>🛡️ Reliability & Security Governance</span>
+          </h3>
+          <ul class="text-sm text-zinc-600 dark:text-zinc-400 space-y-2">
+            <li>• <strong>Data Sanitization:</strong> Sheets formula injection defense, zero-trust untrusted input validation.</li>
+            <li>• <strong>Operational Safety:</strong> Human-in-the-Loop (HITL) mandatory approval gates prior to external emails.</li>
+            <li>• <strong>Fault Tolerance:</strong> Automatic retries, deduplication indexing, Sentry/Slack incident routing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Projects Highlight -->
+    <section class="space-y-4">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+        Featured Architectural Projects
+      </h2>
+      <div class="space-y-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-zinc-900 dark:text-zinc-100">
+              <a href="/cases/ai-hr-screening-automation" class="hover:text-emerald-500 transition-colors">
+                Autonomous Technical HR Screening & OSINT Pipeline →
+              </a>
+            </h3>
+            <span class="text-xs font-mono text-emerald-500 font-bold">12+ hrs/wk saved</span>
+          </div>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400">
+            Multi-stage n8n pipeline combining PDF/DOCX ingestion, GitHub REST API enrichment, GPT-4o-mini structured evaluation (17 fields), formula injection protection, and 1-click Slack interactive approval.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-zinc-900 dark:text-zinc-100">
+              Autonomous Voice Booking & Real-Time Availability Engine
+            </h3>
+            <span class="text-xs font-mono text-emerald-500 font-bold">-85% phone routine</span>
+          </div>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400">
+            4-workflow architecture uniting AI Voice agent dispatch, real-time Google Calendar slot computation, booking confirmation, and SMS/Telegram client updates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="space-y-3">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
+        Languages
+      </h2>
+      <div class="flex gap-6 text-sm text-zinc-700 dark:text-zinc-300">
+        <div>• <strong>English:</strong> Upper-Intermediate / Fluent (Technical documentation, business communication)</div>
+        <div>• <strong>Ukrainian:</strong> Native</div>
+      </div>
+    </section>
+  </div>
+</Layout>

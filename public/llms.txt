@@ -1,0 +1,17 @@
+# Yevhen Danyleichenko - Portfolio & Architecture Index
+> AI Workflow Architect & Automation Engineer specializing in self-hosted n8n pipelines, LLM agent systems, and CRM integrations.
+
+## Core Specializations
+- **AI Automation & LLMs:** n8n self-hosted orchestrations, OpenAI GPT-4o structured outputs, Anthropic Claude API, Google Gemini, Model Context Protocol (MCP) agents, zero-trust prompt injection defense.
+- **Sales & RevOps Automation:** Inbound lead qualification, GitHub API OSINT enrichment, Google Sheets / Airtable synchronization, calendar scheduling.
+- **Operational Reliability:** Google Sheets formula injection defense, Slack Block Kit Human-in-the-Loop 1-click approvals, automated Error Trigger sentinels.
+- **Languages & Infrastructure:** TypeScript, JavaScript, Node.js, Python, Cloudflare (Pages, Workers, Turnstile, R2), Linux VPS, Docker, Git.
+
+## Key Case Studies
+- [Autonomous Technical HR Screening & OSINT Pipeline](https://yevdan.com/cases/ai-hr-screening-automation): 7-stage n8n pipeline combining PDF/DOCX resume ingestion, GitHub REST API OSINT enrichment, GPT-4o-mini structured evaluation (17 fields), formula injection defense, and 1-click Slack interactive hiring approvals. Reclaims 12+ recruiter hours weekly.
+
+## Contact & Hire
+- Email: yevhendanyleichenko@gmail.com
+- Domain: https://yevdan.com
+- CV & Skills: https://yevdan.com/cv
+- GitHub: https://github.com/yevdan

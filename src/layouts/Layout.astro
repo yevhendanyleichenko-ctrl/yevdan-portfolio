@@ -1,0 +1,119 @@
+---
+// Layout.astro
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string[];
+  ogImage?: string;
+  articleDate?: string;
+  faq?: Array<{ question: string; answer: string }>;
+}
+
+const {
+  title,
+  description = "AI Workflow Architect & Automation Engineer. Building custom n8n pipelines, AI agents, and CRM integrations for B2B teams.",
+  keywords = ["n8n automation", "AI workflow architect", "AI agents", "business process automation", "yevdan"],
+  ogImage = "/og-default.png",
+  articleDate,
+  faq = []
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://yevdan.com/#person",
+      "name": "Yevhen Danyleichenko",
+      "jobTitle": "AI Workflow Architect & Automation Engineer",
+      "url": "https://yevdan.com",
+      "sameAs": [
+        "https://github.com/yevdan"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yevdan.com/#website",
+      "url": "https://yevdan.com",
+      "name": "Yevhen Danyleichenko | AI Automation Portfolio",
+      "publisher": { "@id": "https://yevdan.com/#person" }
+    },
+    ...(articleDate ? [{
+      "@type": "TechArticle",
+      "@id": `${canonicalURL.toString()}#article`,
+      "headline": title,
+      "description": description,
+      "datePublished": articleDate,
+      "author": { "@id": "https://yevdan.com/#person" },
+      "publisher": { "@id": "https://yevdan.com/#person" }
+    }] : []),
+    ...(faq.length > 0 ? [{
+      "@type": "FAQPage",
+      "mainEntity": faq.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
+    }] : [])
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title} | yevdan.com</title>
+    <meta name="title" content={`${title} | yevdan.com`} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <meta name="author" content="Yevhen Danyleichenko" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={articleDate ? "article" : "website"} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} | yevdan.com`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={`${title} | yevdan.com`} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(ogImage, Astro.site)} />
+
+    <!-- Schema.org Microdata -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+
+    <!-- Early Theme Script (prevents FOUC flicker) -->
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-white text-zinc-900 dark:bg-dark-bg dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-500 transition-colors">
+    <Navbar />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
