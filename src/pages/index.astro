@@ -10,16 +10,20 @@ const featuredCases = allCases.sort((a, b) => new Date(b.data.date).getTime() - 
 
 const techCategories = [
   {
-    title: "Core Automation & AI Orchestration",
-    skills: ["n8n (Self-hosted)", "OpenAI (GPT-4o)", "Anthropic Claude", "Google AI", "ElevenLabs Voice", "Whisper AI", "Voiceflow", "Make.com", "Zapier"]
+    title: "Core Automation",
+    skills: ["n8n (Self-Hosted / Cloud)", "Make.com", "Zapier"]
   },
   {
-    title: "CRM, Email & Operations",
-    skills: ["HubSpot", "Pipedrive", "ActiveCampaign", "Airtable", "SmartSuite", "Slack API", "Telegram Bots", "ManyChat"]
+    title: "AI & Voice",
+    skills: ["OpenAI API", "Anthropic (Claude)", "Google Gemini", "MCP (Model Context Protocol)", "ElevenLabs", "Whisper", "Voiceflow"]
   },
   {
-    title: "Engineering & Infrastructure",
-    skills: ["REST APIs & Webhooks", "JavaScript / TypeScript", "Python", "Cloudflare Pages & Workers", "Docker / Linux VPS", "Git / GitHub"]
+    title: "CRM & Databases",
+    skills: ["HubSpot", "Pipedrive", "ActiveCampaign", "Airtable", "SmartSuite"]
+  },
+  {
+    title: "Engineering & API",
+    skills: ["REST API", "Webhooks", "WebSockets", "Slack Block Kit (HITL)", "Git/GitHub", "Prompt Security & Data Sanitization"]
   }
 ];
 
@@ -27,24 +31,24 @@ const services = [
   {
     icon: "🤖",
     title: "AI Agents & Autonomous Pipelines",
-    description: "Custom multi-agent workflows (HR Agent, Sales Agent, Support & Quiz bots) that parse unstructured documents, enforce schema validation, and execute multi-step decisions."
+    description: "Multi-agent workflows, intelligent document processors, and LLM classifiers that enforce schema validation, guard against prompt injection, and execute multi-step business decisions."
   },
   {
     icon: "🎙️",
-    title: "Voice Agents & Interactive Chatbots",
-    description: "AI-powered voice and text agents built with Voiceflow, ElevenLabs, and Whisper to automate inbound customer consultations, pre-sales qualification, and booking."
+    title: "Voice Agents & Conversational AI",
+    description: "Enterprise voice and text agents built with Voiceflow, ElevenLabs, and Whisper to automate inbound customer triage, booking, and pre-sales qualification 24/7."
   },
   {
     icon: "📈",
-    title: "Sales RevOps & Database Architecture",
-    description: "Relational database setups in Airtable/SmartSuite connected with HubSpot, Pipedrive, and ActiveCampaign for multi-channel lead enrichment and automated follow-ups."
+    title: "Sales RevOps & Relational Databases",
+    description: "High-performance database setups in Airtable and SmartSuite synchronized with HubSpot, Pipedrive, and ActiveCampaign for automated lead enrichment and pipeline hygiene."
   }
 ];
 ---
 
 <Layout
-  title="AI Automation Engineer & Workflow Architect"
-  description="Innovative AI Automation Engineer with 3+ years experience building self-hosted n8n workflows, Voiceflow agents, and CRM data pipelines. Based in Ireland (EU)."
+  title="Yevhen Danyleichenko — AI Automation Engineer & Workflow Architect"
+  description="AI Automation Engineer & Workflow Architect based in Ireland (EU). Over 3 years experience building autonomous AI agents, Voiceflow bots, and secure self-hosted n8n pipelines."
 >
   <!-- BLOCK 1: HERO SECTION -->
   <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
@@ -54,19 +58,26 @@ const services = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-6">
         <!-- Status badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Clonmel, Ireland (EU) • Available for Worldwide Remote Roles & High-Impact Freelance</span>
+          <span>Based in Ireland (EU) 🇮🇪 | Open to Global B2B Projects & Full-Time / Contract Roles</span>
         </div>
 
         <!-- Headline -->
         <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1]">
-          AI Automation Engineer & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">Workflow Architect</span>.
+          Yevhen Danyleichenko <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">AI Automation Engineer & Workflow Architect</span>.
         </h1>
+
+        <!-- Education & Credentials Pill -->
+        <div class="inline-flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 py-1">
+          <span class="text-emerald-500 font-bold">🎓</span>
+          <span>Master’s Degree in Automation (Irish NFQ Level 9) • Certified Marketing & CRM Automation Specialist (2025)</span>
+        </div>
 
         <!-- Value Prop -->
         <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          Over 3 years of engineering experience developing production-grade AI agents, self-hosted n8n pipelines, Voiceflow bots, and CRM databases that eliminate manual bottlenecks and scale business operations.
+          Over 3 years of hands-on engineering experience developing autonomous AI agents, conversational voice bots, CRM integrations, and resilient self-hosted n8n pipelines that eliminate manual bottlenecks for high-growth businesses.
         </p>
 
         <!-- Dual CTA Buttons -->
@@ -85,7 +96,7 @@ const services = [
             href="/cv"
             class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200 dark:border-dark-border transition-all text-sm active:scale-98"
           >
-            <span>Explore CV & Skills Matrix (Irish NFQ 9)</span>
+            <span>Explore CV & Experience (Irish NFQ Level 9)</span>
             <svg class="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           </a>
         </div>
@@ -105,10 +116,10 @@ const services = [
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {techCategories.map((cat) => (
           <div class="p-5 rounded-xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
-            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-200 font-sans">{cat.title}</h3>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-200 font-mono text-emerald-600 dark:text-emerald-400">{cat.title}</h3>
             <div class="flex flex-wrap gap-1.5">
               {cat.skills.map((skill) => (
                 <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-dark-border">
@@ -131,7 +142,7 @@ const services = [
           What I Solve for B2B Operations
         </h2>
         <p class="text-zinc-600 dark:text-zinc-400 text-base">
-          Practical automation solutions that improve efficiency, streamline business operations, and support revenue growth.
+          Practical automation solutions that improve efficiency, streamline business operations, and scale revenue pipelines.
         </p>
       </div>
 
@@ -190,7 +201,7 @@ const services = [
             Why Architecture & Reliability Matter More Than "Just Connecting Apps"
           </h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Anyone can connect two SaaS apps with basic webhooks. When systems handle sensitive applicant records, pre-sales leads, or high-volume voice interactions, reliability and data hygiene become paramount.
+            Anyone can connect two SaaS apps with basic webhooks. When systems handle sensitive applicant records, pre-sales leads, or high-volume voice interactions, reliability, data hygiene, and security become paramount.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-zinc-600 dark:text-zinc-300 font-mono">
             <div class="flex items-center gap-2">
@@ -203,7 +214,7 @@ const services = [
               <span class="text-emerald-500">✓</span> Human-in-the-loop decision points before external actions
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-emerald-500">✓</span> Relational database integrity (Airtable / SmartSuite / Sheets)
+              <span class="text-emerald-500">✓</span> Relational database integrity (Airtable / SmartSuite)
             </div>
           </div>
         </div>

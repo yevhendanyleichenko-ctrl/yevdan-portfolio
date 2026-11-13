@@ -3,31 +3,32 @@
 interface TechItem {
   name: string;
   category: string;
-  icon?: string;
 }
 
 const techItems: TechItem[] = [
-  { name: 'n8n (Self-hosted)', category: 'Core Orchestration' },
-  { name: 'OpenAI (GPT-4o)', category: 'LLM & Reasoning' },
-  { name: 'Anthropic Claude', category: 'LLM & Code' },
+  { name: 'n8n (Self-Hosted / Cloud)', category: 'Core Automation' },
+  { name: 'OpenAI API (GPT-4o)', category: 'LLM & Reasoning' },
+  { name: 'Anthropic (Claude)', category: 'LLM & Code' },
+  { name: 'Google Gemini', category: 'Multimodal AI' },
+  { name: 'MCP (Model Context Protocol)', category: 'Agent Infrastructure' },
   { name: 'ElevenLabs', category: 'Voice Synthesis' },
   { name: 'Whisper AI', category: 'Speech-to-Text' },
-  { name: 'Voiceflow', category: 'Voice Agents' },
+  { name: 'Voiceflow', category: 'Conversational Voice' },
   { name: 'Make.com', category: 'Workflow Automation' },
   { name: 'Zapier', category: 'SaaS Bridges' },
   { name: 'HubSpot', category: 'CRM RevOps' },
   { name: 'Pipedrive', category: 'Sales Pipeline' },
-  { name: 'ActiveCampaign', category: 'Email Automation' },
-  { name: 'Airtable', category: 'Relational DB' },
+  { name: 'ActiveCampaign', category: 'Lifecycle Email' },
+  { name: 'Airtable', category: 'Relational Database' },
   { name: 'SmartSuite', category: 'Database Systems' },
-  { name: 'Slack API', category: 'Human-in-the-Loop' },
-  { name: 'Telegram Bots', category: 'Instant Alerts' },
-  { name: 'Google Workspace', category: 'Docs & Sheets' },
-  { name: 'Cloudflare', category: 'Edge Functions & DNS' },
+  { name: 'Slack Block Kit (HITL)', category: 'Human-in-the-Loop' },
+  { name: 'Telegram Bot API', category: 'Real-time Alerts' },
   { name: 'REST APIs & Webhooks', category: 'Custom Integrations' },
+  { name: 'Prompt Security & Sanitization', category: 'Data Defense' },
+  { name: 'Git & GitHub', category: 'Version Control' },
 ];
 
-// Duplicate items for continuous infinite scroll loop
+// Duplicate items for seamless continuous infinite scroll loop
 const marqueeList = [...techItems, ...techItems];
 ---
 

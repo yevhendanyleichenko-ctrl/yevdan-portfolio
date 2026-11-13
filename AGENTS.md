@@ -52,6 +52,7 @@ Every case study generated from n8n MUST pass through three levels of sanitizati
 ### Level 2: Privacy Masking & Stopword Enforcement
 - **NDA Stopwords Blacklist:** `Skald`, `MAASC`, `YevdanTest`. These names MUST NEVER appear in any public file, diagram, code snippet, or commit message. Replace with generic client descriptors (e.g. "Global EdTech Platform", "Retail Chain", "B2B SaaS Consultancy").
 - **PII Scrubbing:** Replace all real customer phone numbers, personal email addresses, and private sheet IDs with standard mocks (`user@example.com`, `+380500000000`).
+- **Anti-Scraping & Personal PII Shield:** NEVER display Yevhen's personal phone number or personal Gmail address in raw plaintext on the public website. All public outreach is strictly routed through the Turnstile-protected contact form (forwarding to n8n Webhook -> Telegram) and official LinkedIn / GitHub profiles.
 
 ### Level 3: Architecture & Sanitized Blueprint Only
 - **BAN ON RAW WORKFLOW JSON:** Never publish downloadable raw `.json` workflow exports or unredacted webhook endpoint IDs to the public repo.
