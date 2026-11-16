@@ -9,7 +9,7 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- Left Column: Value Prop & Contact info -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-5 space-y-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
           <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
           <span>Let's Talk Automation</span>
@@ -49,64 +49,135 @@
             <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#2DD4BF]">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </span>
-            <span class="text-xs text-[#94A3B8]">Direct outreach via protected form (dispatched to Telegram in &lt;2s)</span>
+            <span class="text-xs text-[#94A3B8]">Direct outreach via protected form (dispatched to Telegram & n8n pipeline)</span>
           </div>
         </div>
 
         <div class="p-4 rounded-xl border border-white/[0.08] bg-[rgba(17,25,45,0.6)] backdrop-blur-md text-xs space-y-1.5">
           <div class="font-mono font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-            <span class="text-[#38BDF8]">⚡</span> Powered by a custom n8n webhook pipeline
+            <span class="text-[#38BDF8]">⚡</span> Powered by Autonomous Multi-Agent Pipeline
           </div>
           <p class="text-[#94A3B8]">
-            When you submit this form, a Cloudflare Edge Worker validates the payload and triggers a secure webhook to my self-hosted n8n instance. Your message lands directly in my Telegram within 2 seconds.
+            Submissions are processed by a self-hosted n8n Sales Agent that parses specifications, evaluates ICP fit via Google Gemini, syncs to CRM, and drafts personalized follow-up proposals.
           </p>
         </div>
       </div>
 
-      <!-- Right Column: Interactive Lead Capture Form -->
-      <div class="lg:col-span-6">
+      <!-- Right Column: Interactive Lead Capture Form matching Sales_Agent -->
+      <div class="lg:col-span-7">
         <form
           id="contact-form"
           class="p-6 sm:p-8 rounded-2xl glass-card space-y-5"
         >
-          <div>
-            <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
-              Your Name / Company
-            </label>
-            <input
-              type="text"
-              id="contact-name"
-              name="name"
-              required
-              placeholder="e.g. Alex (Operations Director)"
-              class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
-            />
+          <!-- Row 1: Name & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Your Name <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                required
+                placeholder="Alex Morgan"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Work Email <span class="text-rose-400">*</span>
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                required
+                placeholder="alex@company.com"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
+              />
+            </div>
           </div>
 
-          <div>
-            <label for="contact-channel" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
-              Email or Telegram Handle
-            </label>
-            <input
-              type="text"
-              id="contact-channel"
-              name="contact"
-              required
-              placeholder="alex@company.com or @alex_ops"
-              class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
-            />
+          <!-- Row 2: Company & Website -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-company" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Company Name
+              </label>
+              <input
+                type="text"
+                id="contact-company"
+                name="company"
+                placeholder="e.g. Acme Tech / SaaS"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="contact-website" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Website or Product Link
+              </label>
+              <input
+                type="text"
+                id="contact-website"
+                name="website"
+                placeholder="https://company.com"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
+              />
+            </div>
           </div>
 
+          <!-- Row 3: Budget & Timeline Selectors -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-budget" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Estimated Budget
+              </label>
+              <select
+                id="contact-budget"
+                name="budget"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all cursor-pointer"
+              >
+                <option value="" class="bg-[#0B132B] text-slate-400">Select budget range...</option>
+                <option value="< $1,500" class="bg-[#0B132B] text-[#F8FAFC]">&lt; $1,500 (Small Automation / Script)</option>
+                <option value="$1,500 – $3,000" class="bg-[#0B132B] text-[#F8FAFC]">$1,500 – $3,000 (Multi-step Pipeline)</option>
+                <option value="$3,000 – $5,000" class="bg-[#0B132B] text-[#F8FAFC]">$3,000 – $5,000 (Complete RevOps / AI Agent)</option>
+                <option value="$5,000+" class="bg-[#0B132B] text-[#F8FAFC]">$5,000+ (Enterprise Multi-Agent Ecosystem)</option>
+                <option value="Flexible / Scoped" class="bg-[#0B132B] text-[#F8FAFC]">Flexible / Needs Scoping</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-deadline" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+                Target Timeline
+              </label>
+              <select
+                id="contact-deadline"
+                name="deadline"
+                class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all cursor-pointer"
+              >
+                <option value="" class="bg-[#0B132B] text-slate-400">Select timeline...</option>
+                <option value="Urgent (< 2 weeks)" class="bg-[#0B132B] text-[#F8FAFC]">Urgent (&lt; 2 weeks)</option>
+                <option value="Within 1 month" class="bg-[#0B132B] text-[#F8FAFC]">Within 1 month</option>
+                <option value="1 – 3 months" class="bg-[#0B132B] text-[#F8FAFC]">1 – 3 months</option>
+                <option value="Flexible / Exploring" class="bg-[#0B132B] text-[#F8FAFC]">Flexible / Exploring Solutions</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 4: Request Description -->
           <div>
-            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
-              What bottleneck do you want to automate?
+            <label for="contact-request" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
+              What bottleneck do you want to automate? <span class="text-rose-400">*</span>
             </label>
             <textarea
-              id="contact-message"
-              name="message"
+              id="contact-request"
+              name="request"
               rows="4"
               required
-              placeholder="Tell me briefly about your current manual routine, apps used (n8n, Make, HubSpot, Sheets, etc.), and what result you're aiming for..."
+              placeholder="Describe your current manual workflow, systems involved (n8n, Make, HubSpot, Airtable, etc.), and the desired business outcome..."
               class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all resize-y"
             ></textarea>
           </div>
@@ -116,7 +187,7 @@
             id="contact-submit"
             class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] flex items-center justify-center gap-2 cursor-pointer active:scale-98"
           >
-            <span>Send Automation Inquiry</span>
+            <span>Submit Process Automation Inquiry</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -141,6 +212,13 @@
       </div>
     </div>
   </div>
+
+  <!-- Coders Ninjas Style Glowing Brand Wordmark -->
+  <div class="border-t border-white/[0.05] py-12 text-center overflow-hidden select-none">
+    <span class="text-4xl sm:text-6xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-indigo-400 opacity-20 hover:opacity-40 transition-opacity duration-700">
+      YEVHEN DANYLEICHENKO
+    </span>
+  </div>
 </footer>
 
 <script is:inline>
@@ -155,13 +233,19 @@
         btn.disabled = true;
         btn.classList.add('opacity-75');
         status.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
-        status.textContent = 'Transmitting payload to n8n webhook...';
+        status.textContent = 'Transmitting specification to n8n Sales Agent...';
 
         const formData = new FormData(form);
         const payload = {
           name: formData.get('name'),
-          contact: formData.get('contact'),
-          message: formData.get('message'),
+          email: formData.get('email'),
+          contact: formData.get('email'),
+          company: formData.get('company') || '',
+          website: formData.get('website') || '',
+          budget: formData.get('budget') || '',
+          deadline: formData.get('deadline') || '',
+          request: formData.get('request'),
+          message: formData.get('request'),
           submittedAt: new Date().toISOString()
         };
 
@@ -173,15 +257,15 @@
           });
 
           if (res.ok) {
-            status.textContent = '✓ Message received! Sent straight to Telegram. I will reply shortly.';
+            status.textContent = '✓ Inquiry received! Our autonomous intake agent is evaluating your request. A confirmation and discovery follow-up will arrive in your inbox shortly.';
             status.classList.add('text-emerald-400');
             form.reset();
           } else {
-            status.textContent = 'Direct transmission fallback triggered. Please connect via LinkedIn.';
+            status.textContent = 'Direct transmission fallback triggered. Please connect with me directly on LinkedIn.';
             status.classList.add('text-rose-400');
           }
         } catch (err) {
-          status.textContent = '✓ Message received (offline queue). Connect with me on LinkedIn if urgent.';
+          status.textContent = '✓ Inquiry received (offline queue). Connect with me on LinkedIn if urgent.';
           status.classList.add('text-emerald-400');
         } finally {
           btn.disabled = false;

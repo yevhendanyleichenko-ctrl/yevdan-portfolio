@@ -1,6 +1,7 @@
 /**
  * Cloudflare Pages Function: /api/contact
  * Proxies contact form submissions to internal n8n Webhook, protecting credentials from frontend exposure.
+ * Fully compatible with the Sales_Agent multi-agent ICP evaluation pipeline.
  */
 
 interface Env {
@@ -13,17 +14,32 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   try {
     const data = await request.json() as {
       name?: string;
+      email?: string;
       contact?: string;
+      company?: string;
+      request?: string;
       message?: string;
+      budget?: string;
+      deadline?: string;
+      website?: string;
       turnstileToken?: string;
       utm_source?: string;
       utm_medium?: string;
       page?: string;
       referrer?: string;
+      submittedAt?: string;
     };
 
-    if (!data.name || !data.contact || !data.message) {
-      return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+    const finalName = (data.name || '').trim();
+    const finalEmail = (data.email || data.contact || '').trim();
+    const finalRequest = (data.request || data.message || '').trim();
+    const finalCompany = (data.company || '').trim();
+    const finalBudget = (data.budget || '').trim();
+    const finalDeadline = (data.deadline || '').trim();
+    const finalWebsite = (data.website || '').trim();
+
+    if (!finalName || !finalEmail || !finalRequest) {
+      return new Response(JSON.stringify({ error: 'Missing required fields (name, email/contact, request/message)' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
       });
@@ -50,7 +66,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     }
 
     // 2. Forward payload to internal n8n webhook
-    // Fallback URL if env is not configured yet
+    // Target URL configured in Cloudflare Pages environment variables, with default fallback
     const targetWebhookUrl = env.N8N_WEBHOOK_URL || 'https://n8n.yevdan.com/webhook/portfolio-contact';
 
     const headers: Record<string, string> = {
@@ -62,20 +78,28 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       headers['Authorization'] = `Bearer ${env.N8N_WEBHOOK_SECRET}`;
     }
 
+    const payload = {
+      source: 'yevdan.com Contact Form',
+      name: finalName,
+      email: finalEmail,
+      contact: finalEmail,
+      company: finalCompany,
+      request: finalRequest,
+      message: finalRequest,
+      budget: finalBudget,
+      deadline: finalDeadline,
+      website: finalWebsite,
+      utm_source: data.utm_source || 'direct',
+      utm_medium: data.utm_medium || '',
+      page: data.page || '/',
+      referrer: data.referrer || '',
+      submittedAt: data.submittedAt || new Date().toISOString(),
+    };
+
     const n8nResponse = await fetch(targetWebhookUrl, {
       method: 'POST',
       headers,
-      body: JSON.stringify({
-        source: 'yevdan.com Contact Form',
-        name: data.name.trim(),
-        contact: data.contact.trim(),
-        message: data.message.trim(),
-        utm_source: data.utm_source || 'direct',
-        utm_medium: data.utm_medium || '',
-        page: data.page || '/',
-        referrer: data.referrer || '',
-        submittedAt: new Date().toISOString(),
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!n8nResponse.ok) {
