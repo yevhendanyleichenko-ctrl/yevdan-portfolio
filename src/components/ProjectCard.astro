@@ -1,0 +1,177 @@
+---
+// ProjectCard.astro
+// Inspired by tegaabamba.lovable.app
+export interface ProjectItem {
+  id: string;
+  slug: string;
+  title: string;
+  industry: string;
+  roiBadge: string;
+  featured?: boolean;
+  publishedDate?: string;
+  nodePipeline: string[];
+  breakdown: {
+    problem: string;
+    architecture: string;
+    impact: string;
+  };
+  techStack: string[];
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+
+// Industry badge style mapping
+const industryStyles: Record<string, { bg: string; text: string; border: string }> = {
+  'HR & Recruiting': {
+    bg: 'bg-sky-500/10',
+    text: 'text-sky-400',
+    border: 'border-sky-500/20'
+  },
+  'Real Estate': {
+    bg: 'bg-emerald-500/10',
+    text: 'text-emerald-400',
+    border: 'border-emerald-500/20'
+  },
+  'Tourism & Hospitality': {
+    bg: 'bg-indigo-500/10',
+    text: 'text-indigo-400',
+    border: 'border-indigo-500/20'
+  },
+  'Sales & CRM': {
+    bg: 'bg-blue-500/10',
+    text: 'text-blue-400',
+    border: 'border-blue-500/20'
+  },
+  'AI Agents': {
+    bg: 'bg-purple-500/10',
+    text: 'text-purple-400',
+    border: 'border-purple-500/20'
+  }
+};
+
+const currentIndustry = industryStyles[project.industry] || {
+  bg: 'bg-sky-500/10',
+  text: 'text-sky-400',
+  border: 'border-sky-500/20'
+};
+---
+
+<article
+  class="group relative rounded-2xl glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+  data-industry={project.industry}
+>
+  <!-- Ambient Inner Glow on Hover -->
+  <div class="pointer-events-none absolute -top-24 -right-24 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
+
+  <div class="space-y-5">
+    <!-- 1. HEADER ROW: Industry Badge (Left) + Impact/ROI Badge (Right) -->
+    <div class="flex items-center justify-between gap-3 flex-wrap">
+      <!-- Industry Badge -->
+      <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium border ${currentIndustry.bg} ${currentIndustry.text} ${currentIndustry.border}`}>
+        <span class="w-1.5 h-1.5 rounded-full bg-current opacity-80"></span>
+        {project.industry}
+      </span>
+
+      <!-- Impact / ROI Badge (#2DD4BF Teal Accent) -->
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/25 shadow-sm">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>{project.roiBadge}</span>
+      </span>
+    </div>
+
+    <!-- 2. PROJECT TITLE -->
+    <div>
+      <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">
+        <a href={`/cases/${project.slug}`} class="focus:outline-none">
+          {project.title}
+        </a>
+      </h3>
+    </div>
+
+    <!-- 3. VISUAL NODE PIPELINE -->
+    <div class="py-1">
+      <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2 font-medium flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>Workflow Execution Pipeline:</span>
+      </div>
+      
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1.5 pt-0.5 scrollbar-none text-xs font-mono">
+        {project.nodePipeline.map((node, index) => (
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy-900/90 border border-white/10 text-slate-200 group-hover:border-sky-400/30 transition-colors shadow-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              <span class="font-medium whitespace-nowrap">{node}</span>
+            </div>
+            {index < project.nodePipeline.length - 1 && (
+              <svg class="w-3.5 h-3.5 text-sky-400/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 4. 3-PART BREAKDOWN (Problem, Architecture, Impact) -->
+    <div class="space-y-3 pt-2 text-xs sm:text-sm border-t border-white/5">
+      <!-- Problem -->
+      <div class="flex items-start gap-2.5">
+        <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold mt-0.5">
+          Problem
+        </span>
+        <p class="text-slate-400 leading-relaxed font-sans">
+          {project.breakdown.problem}
+        </p>
+      </div>
+
+      <!-- Architecture -->
+      <div class="flex items-start gap-2.5">
+        <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20 font-semibold mt-0.5">
+          Arch
+        </span>
+        <p class="text-slate-300 leading-relaxed font-sans">
+          {project.breakdown.architecture}
+        </p>
+      </div>
+
+      <!-- Impact -->
+      <div class="flex items-start gap-2.5">
+        <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/25 font-semibold mt-0.5">
+          Impact
+        </span>
+        <p class="text-slate-200 font-medium leading-relaxed font-sans">
+          {project.breakdown.impact}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. FOOTER ROW: Tech Stack Pills & View Link -->
+  <div class="pt-5 mt-5 border-t border-white/5 flex items-center justify-between gap-4 flex-wrap">
+    <!-- Tech Stack Pills -->
+    <div class="flex flex-wrap gap-1.5 items-center">
+      {project.techStack.map((tech) => (
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono text-slate-400 bg-white/5 border border-white/10 group-hover:border-sky-500/20 transition-colors">
+          {tech}
+        </span>
+      ))}
+    </div>
+
+    <!-- Action Link -->
+    <a
+      href={`/cases/${project.slug}`}
+      class="inline-flex items-center gap-1 text-xs font-mono font-medium text-sky-400 hover:text-sky-300 transition-colors shrink-0 group/link"
+    >
+      <span>Blueprint Details</span>
+      <svg class="w-3.5 h-3.5 transform group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+  </div>
+</article>

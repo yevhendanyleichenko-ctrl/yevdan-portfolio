@@ -6,6 +6,7 @@
 > **Cadence:** 1 case study every 2–3 days.
 
 ---
+- **Modern Web Standards:** Перед написанням складного UI-коду (анімації, модальні вікна, сітки) агент зобов'язаний звірятися з сучасними веб-стандартами (через CLI `npx modern-web-guidance`), уникаючи застарілих бібліотек та важкого JS.
 
 ## 1. Core Architecture & Infrastructure
 
@@ -74,8 +75,21 @@ Every case study generated from n8n MUST pass through three levels of sanitizati
 
 ---
 
+
+
 ## 6. Review & Human-in-the-Loop (HITL) Workflow
 
 - **Never Commit Without Approval:** The agent MUST NOT execute `git commit` or `git push` immediately after generating a case study.
 - **Localhost Preview:** The agent must inform the user how to preview the site locally (`npm run dev` at `http://localhost:4321`) or display the generated text for direct review.
 - **Explicit Go-Ahead:** Only upon receiving explicit confirmation ("Публікуй" / "Looks good, publish") does the agent run the pre-commit security shield and push to GitHub.
+
+---
+
+## 7. SEO, GEO & Content Governance (E-E-A-T Standards)
+
+- **Target Audience:** International B2B founders, technical recruiters, and engineering leads. Language is strictly **English-only** for public pages (`yevdan.com`).
+- **Structure & Readability:** 
+  - Keep paragraphs short (2–4 sentences max) for high scannability.
+  - Use bullet points, bold key technical terms, and structure content with clear H2-H3 hierarchies.
+- **Generative Engine Optimization (GEO):** Ensure content is optimized not only for traditional search engines (Google) but also for AI Overviews and LLMs (ChatGPT, Perplexity) by providing direct, data-backed answers, clear technical breakdowns, and structured context.
+- **Schema & Metadata:** Every case study or service page must include precise meta titles, descriptions, and semantic HTML structure.

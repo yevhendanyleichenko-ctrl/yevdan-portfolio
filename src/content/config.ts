@@ -6,7 +6,7 @@ const casesCollection = defineCollection({
     title: z.string(),
     seoTitle: z.string(),
     metaDescription: z.string(),
-    category: z.enum(['ai-agents', 'crm-revops', 'internal-ops', 'voice-ai']),
+    category: z.string(),
     categoryLabel: z.string(),
     date: z.string(),
     clientContext: z.string(),

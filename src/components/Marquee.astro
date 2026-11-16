@@ -1,66 +1,323 @@
 ---
-// Marquee.astro - Infinite Horizontal Services & Tech Marquee
+// Marquee.astro - Interactive Infinite Horizontal Services & Tech Marquee with Icons & Project Links
 interface TechItem {
   name: string;
   category: string;
+  targetCase: string;
+  projectTitle: string;
+  iconType: string;
 }
 
 const techItems: TechItem[] = [
-  { name: 'n8n (Self-Hosted / Cloud)', category: 'Core Automation' },
-  { name: 'OpenAI API (GPT-4o)', category: 'LLM & Reasoning' },
-  { name: 'Anthropic (Claude)', category: 'LLM & Code' },
-  { name: 'Google Gemini', category: 'Multimodal AI' },
-  { name: 'MCP (Model Context Protocol)', category: 'Agent Infrastructure' },
-  { name: 'ElevenLabs', category: 'Voice Synthesis' },
-  { name: 'Whisper AI', category: 'Speech-to-Text' },
-  { name: 'Voiceflow', category: 'Conversational Voice' },
-  { name: 'Make.com', category: 'Workflow Automation' },
-  { name: 'Zapier', category: 'SaaS Bridges' },
-  { name: 'HubSpot', category: 'CRM RevOps' },
-  { name: 'Pipedrive', category: 'Sales Pipeline' },
-  { name: 'ActiveCampaign', category: 'Lifecycle Email' },
-  { name: 'Airtable', category: 'Relational Database' },
-  { name: 'SmartSuite', category: 'Database Systems' },
-  { name: 'Slack Block Kit (HITL)', category: 'Human-in-the-Loop' },
-  { name: 'Telegram Bot API', category: 'Real-time Alerts' },
-  { name: 'REST APIs & Webhooks', category: 'Custom Integrations' },
-  { name: 'Prompt Security & Sanitization', category: 'Data Defense' },
-  { name: 'Git & GitHub', category: 'Version Control' },
+  {
+    name: 'n8n',
+    category: 'Workflow Engine',
+    targetCase: '/cases/ai-hr-screening-automation',
+    projectTitle: 'Autonomous HR Screening Pipeline',
+    iconType: 'n8n'
+  },
+  {
+    name: 'OpenAI API',
+    category: 'AI & Agents',
+    targetCase: '/cases/ai-hr-screening-automation',
+    projectTitle: 'Resume Evaluation & Scoring',
+    iconType: 'openai'
+  },
+  {
+    name: 'Anthropic Claude API',
+    category: 'AI & Agents',
+    targetCase: '/cases/hospitality-booking-concierge',
+    projectTitle: 'Multilingual Guest Concierge',
+    iconType: 'claude'
+  },
+  {
+    name: 'Google Gemini API',
+    category: 'AI & Agents',
+    targetCase: '/cases/autonomous-rag-support-agent',
+    projectTitle: 'Autonomous Support Agent with RAG',
+    iconType: 'gemini'
+  },
+  {
+    name: 'Make',
+    category: 'Integration',
+    targetCase: '/cases/flight-itinerary-rescheduling-bot',
+    projectTitle: 'Flight Telemetry & Transfer Bot',
+    iconType: 'make'
+  },
+  {
+    name: 'Zapier',
+    category: 'Automation',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'B2B RevOps Synchronization',
+    iconType: 'zapier'
+  },
+  {
+    name: 'HubSpot',
+    category: 'CRM & RevOps',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'Bi-Directional CRM Hygiene',
+    iconType: 'hubspot'
+  },
+  {
+    name: 'Pipedrive',
+    category: 'Sales Pipeline',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'Sales Pipeline Sync Engine',
+    iconType: 'pipedrive'
+  },
+  {
+    name: 'ActiveCampaign',
+    category: 'Lifecycle Email',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'Marketing & CRM Sync',
+    iconType: 'activecampaign'
+  },
+  {
+    name: 'Klaviyo',
+    category: 'E-commerce Ops',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'E-commerce Customer Pipeline',
+    iconType: 'klaviyo'
+  },
+  {
+    name: 'Google Workspace',
+    category: 'Cloud Ecosystem',
+    targetCase: '/cases/ai-hr-screening-automation',
+    projectTitle: 'Google Sheets & Inbound Triggers',
+    iconType: 'google'
+  },
+  {
+    name: 'REST APIs & Webhooks',
+    category: 'Integrations',
+    targetCase: '/cases/real-estate-lead-enrichment',
+    projectTitle: 'Cadastral Valuation Registry Pipeline',
+    iconType: 'api'
+  },
+  {
+    name: 'Slack API & Block Kit',
+    category: 'HITL & Alerting',
+    targetCase: '/cases/ai-hr-screening-automation',
+    projectTitle: 'Interactive 1-Click Approval Cards',
+    iconType: 'slack'
+  },
+  {
+    name: 'GitHub',
+    category: 'Version Control',
+    targetCase: '/cases/ai-hr-screening-automation',
+    projectTitle: 'OSINT Repo Analysis & Ingestion',
+    iconType: 'github'
+  },
+  {
+    name: 'Notion',
+    category: 'Knowledge Ops',
+    targetCase: '/cases/autonomous-rag-support-agent',
+    projectTitle: 'Knowledge Base Synchronization',
+    iconType: 'notion'
+  },
+  {
+    name: 'JavaScript / JSON',
+    category: 'Logic & Payloads',
+    targetCase: '/cases/autonomous-rag-support-agent',
+    projectTitle: 'State Transformation & Schema Validation',
+    iconType: 'js'
+  },
+  {
+    name: 'Self-Hosted / Docker Environments',
+    category: 'Infrastructure',
+    targetCase: '/cases/b2b-revops-hubspot-sync',
+    projectTitle: 'Containerized Linux VPS Architecture',
+    iconType: 'docker'
+  },
+  {
+    name: 'AI Agents & Multi-Agent Workflows',
+    category: 'Autonomous Systems',
+    targetCase: '/cases/autonomous-rag-support-agent',
+    projectTitle: 'Multi-Agent Support & Resolution',
+    iconType: 'agents'
+  },
+  {
+    name: 'RAG & Context Engineering',
+    category: 'Knowledge Retrieval',
+    targetCase: '/cases/autonomous-rag-support-agent',
+    projectTitle: 'Vector Search & Strict Prompt Fencing',
+    iconType: 'rag'
+  },
 ];
 
-// Duplicate items for seamless continuous infinite scroll loop
+// Duplicate items for continuous seamless loop
 const marqueeList = [...techItems, ...techItems];
 ---
 
-<div class="relative w-full overflow-hidden py-6 border-y border-zinc-200/80 dark:border-dark-border/80 bg-zinc-50/70 dark:bg-dark-card/30">
+<div class="relative w-full overflow-hidden py-6 border-y border-white/[0.06] bg-[#090E1A]/60 select-none">
   <!-- Left fade mask -->
-  <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-36 z-10 bg-gradient-to-r from-white dark:from-dark-bg to-transparent"></div>
+  <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-36 z-20 bg-gradient-to-r from-[#090E1A] to-transparent"></div>
   
   <!-- Right fade mask -->
-  <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-36 z-10 bg-gradient-to-l from-white dark:from-dark-bg to-transparent"></div>
+  <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-36 z-20 bg-gradient-to-l from-[#090E1A] to-transparent"></div>
 
   <!-- Marquee Track -->
   <div class="marquee-track flex gap-4 w-max items-center">
     {marqueeList.map((tech) => (
-      <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-dark-card/90 border border-zinc-200/90 dark:border-dark-border shadow-xs hover:border-emerald-500/50 transition-colors shrink-0">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span class="font-sans font-semibold text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
+      <a
+        href="/#tools"
+        title={`Engineered Stack: ${tech.name} • ${tech.category}`}
+        class="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[rgba(17,25,45,0.7)] border border-white/[0.08] shadow-xs hover:border-[#38BDF8] hover:bg-[rgba(23,34,60,0.95)] hover:shadow-[0_0_20px_rgba(56,189,248,0.25)] hover:-translate-y-0.5 transition-all duration-200 shrink-0 cursor-pointer"
+      >
+        <!-- Icon Container -->
+        <span class="w-6 h-6 rounded-lg bg-navy-900/90 border border-white/10 flex items-center justify-center text-[#38BDF8] group-hover:border-[#38BDF8]/40 group-hover:text-white transition-colors shrink-0">
+          {tech.iconType === 'n8n' && (
+            <svg class="w-3.5 h-3.5 text-[#FF6D5A]" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="3" />
+              <circle cx="19" cy="6" r="3" />
+              <circle cx="19" cy="18" r="3" />
+              <path d="M7.5 11l9-4.5M7.5 13l9 4.5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          )}
+
+          {tech.iconType === 'openai' && (
+            <svg class="w-3.5 h-3.5 text-[#10A37F]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.28 9.37a5.99 5.99 0 0 0-.52-4.95 6.08 6.08 0 0 0-4.66-2.95 6.01 6.01 0 0 0-4.85 1.25A5.99 5.99 0 0 0 7.8 2.2a6.08 6.08 0 0 0-4.38 3.35 6.03 6.03 0 0 0-.84 4.93 6.02 6.02 0 0 0 .52 4.95 6.08 6.08 0 0 0 4.66 2.95 6.01 6.01 0 0 0 4.85-1.25 5.99 5.99 0 0 0 4.45 0.52 6.08 6.08 0 0 0 4.38-3.35 6.03 6.03 0 0 0 .84-4.93zM12 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'claude' && (
+            <svg class="w-3.5 h-3.5 text-[#D97706]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'gemini' && (
+            <svg class="w-3.5 h-3.5 text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C12 7.52 7.52 12 2 12C7.52 12 12 16.48 12 22C12 16.48 16.48 12 22 12C16.48 12 12 7.52 12 2Z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'make' && (
+            <svg class="w-3.5 h-3.5 text-[#9333EA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4-8 4 8 4-8 4 8" />
+            </svg>
+          )}
+
+          {tech.iconType === 'zapier' && (
+            <svg class="w-3.5 h-3.5 text-[#FF4A00]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h8l-1 8 11-12h-8l1-8z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'hubspot' && (
+            <svg class="w-3.5 h-3.5 text-[#FF7A59]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.5 7.5a2.5 2.5 0 1 0-2.5-2.5v2.2L12 9.4V6.8a2 2 0 1 0-2 0v2.6L6 7.2V5a2.5 2.5 0 1 0-2.5 2.5v7A2.5 2.5 0 1 0 6 17v-2.2l4-2.2v4.6a2 2 0 1 0 2 0v-4.6l4 2.2V17a2.5 2.5 0 1 0 2.5-2.5v-7z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'pipedrive' && (
+            <svg class="w-3.5 h-3.5 text-[#22C55E]" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9 7h4a3 3 0 0 1 0 6H9v4H7V7h2zm0 4h4a1 1 0 0 0 0-2H9v2z" fill="#090E1A" />
+            </svg>
+          )}
+
+          {tech.iconType === 'activecampaign' && (
+            <svg class="w-3.5 h-3.5 text-[#356AE6]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5l-5-2.5 5-2.5v5zm0-7l-5-2.5 5-2.5v5z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'klaviyo' && (
+            <svg class="w-3.5 h-3.5 text-[#F97316]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2 18L12 6l10 12H2z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'google' && (
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+          )}
+
+          {tech.iconType === 'api' && (
+            <svg class="w-3.5 h-3.5 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'slack' && (
+            <svg class="w-3.5 h-3.5 text-[#ECB22E]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 15a2 2 0 0 1-2-2 2 2 0 0 1 2-2h2v2a2 2 0 0 1-2 2zm1 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2v5a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-5zm2-7a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2v2H9zm0 1a2 2 0 0 1 2 2 2 2 0 0 1-2 2H4a2 2 0 0 1-2-2 2 2 0 0 1 2-2h5zm7 2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2v-2a2 2 0 0 1 2-2zm-1 0a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2 2 2 0 0 1 2 2v5zm-2 7a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2v-2h2zm0-1a2 2 0 0 1-2-2 2 2 0 0 1 2-2h5a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-5z"/>
+            </svg>
+          )}
+
+          {tech.iconType === 'github' && (
+            <svg class="w-3.5 h-3.5 text-[#F8FAFC]" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          )}
+
+          {tech.iconType === 'notion' && (
+            <svg class="w-3.5 h-3.5 text-[#F8FAFC]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.83c-.467-.373-.888-.42-1.635-.373L3.526 2.484c-.374.047-.42.28-.28.466l1.213 1.258zm1.027 4.293v12.227c0 .653.374.887 1.167.84l13.916-.84c.793-.046.98-.466.98-1.073V7.241c0-.653-.28-.98-.933-.933L5.486 8.501zm10.734 1.493c.094.42 0 .84-.42.887l-.747.14v7.794c0 .513-.233.747-.7.793l-2.007.14c-.374.047-.654-.14-.84-.56l-3.36-5.04v4.9c0 .513-.187.7-.7.747l-1.307.093c-.466.047-.606-.233-.606-.653v-8.214c0-.42.14-.653.606-.7l1.96-.14c.467-.046.747.094.98.514l3.174 4.806V9.897c0-.513.233-.7.747-.747l1.587-.14c.467-.047.607.187.654.607z"/>
+            </svg>
+          )}
+
+          {tech.iconType === 'js' && (
+            <svg class="w-3.5 h-3.5 text-[#F7DF1E]" viewBox="0 0 24 24" fill="currentColor">
+              <rect width="24" height="24" rx="4" fill="#1E293B" />
+              <path d="M12 15.5c0 2.2-1.3 3.5-3.5 3.5-1.5 0-2.8-.7-3.4-1.8l1.7-1.1c.4.7 1 1.1 1.7 1.1.9 0 1.5-.5 1.5-1.7V8.5h2v7zm8.5-1.6c0 2.5-1.6 3.6-3.8 3.6-1.9 0-3.3-.9-3.9-2.3l1.8-1c.4.8 1.1 1.4 2.1 1.4 1 0 1.8-.5 1.8-1.4 0-1-.8-1.4-2.1-1.9l-.7-.3c-2-.8-3.2-1.9-3.2-3.8 0-2.1 1.6-3.5 3.7-3.5 1.6 0 2.8.6 3.5 1.9l-1.7 1.1c-.4-.7-1-1.1-1.8-1.1-.9 0-1.6.5-1.6 1.4 0 .9.6 1.3 1.7 1.7l.7.3c2.3.9 3.8 1.9 3.8 3.9z" fill="#F7DF1E" />
+            </svg>
+          )}
+
+          {tech.iconType === 'docker' && (
+            <svg class="w-3.5 h-3.5 text-[#0DB7ED]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.186.185.186zm0 2.715h2.118a.186.186 0 00.186-.186V6.289a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.186v1.888c0 .102.082.186.185.186zm-2.93 0h2.12a.186.186 0 00.184-.186V6.289a.185.185 0 00-.185-.186H8.1a.185.185 0 00-.185.186v1.888c0 .102.083.186.185.186zm-2.964 0h2.119a.186.186 0 00.185-.186V6.289a.185.185 0 00-.185-.186H5.136a.186.186 0 00-.186.186v1.888c0 .102.084.186.186.186zm5.893 2.715h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.136a.186.186 0 00-.186.186v1.888c0 .102.084.185.186.185m-2.928 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H2.208a.186.186 0 00-.186.186v1.888c0 .102.084.185.186.185M23.957 11.9a3.684 3.684 0 00-.734-.845c-.417-.34-.94-.52-1.554-.52-.224 0-.442.023-.654.068a4.922 4.922 0 00-.916-2.035c-.183-.245-.395-.465-.632-.656-.27-.217-.585-.38-.934-.482l-.427-.123-.27.359c-.482.64-.784 1.393-.898 2.222a5.955 5.955 0 00-1.748-.26H.2c-.085.603.02 1.218.315 1.777.675 1.282 2.052 1.944 3.684 1.944.595 0 1.246-.09 1.933-.267.432 1.472 1.632 2.593 3.13 2.893a4.776 4.776 0 004.81-1.78c.328.064.664.097 1 .097 2.68 0 5.093-1.42 6.452-3.8.723.187 1.5.068 2.046-.38.167-.137.3-.298.387-.487z"/>
+            </svg>
+          )}
+
+          {tech.iconType === 'agents' && (
+            <svg class="w-3.5 h-3.5 text-[#A855F7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="4" cy="6" r="2" />
+              <circle cx="20" cy="6" r="2" />
+              <circle cx="4" cy="18" r="2" />
+              <circle cx="20" cy="18" r="2" />
+              <path stroke-linecap="round" d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5" />
+            </svg>
+          )}
+
+          {tech.iconType === 'rag' && (
+            <svg class="w-3.5 h-3.5 text-[#2DD4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 3.5 3 8 3s8-1 8-3V7M4 7c0 2 3.5 3 8 3s8-1 8-3M4 7c0-2 3.5-3 8-3s8 1 8 3m0 5c0 2-3.5 3-8 3s-8-1-8-3" />
+            </svg>
+          )}
+        </span>
+
+        <!-- Tool Name -->
+        <span class="font-sans font-semibold text-xs sm:text-sm text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors">
           {tech.name}
         </span>
-        <span class="font-mono text-[10px] sm:text-xs text-zinc-400 dark:text-zinc-500 pl-1 border-l border-zinc-200 dark:border-dark-border">
+
+        <!-- Category Badge -->
+        <span class="font-mono text-[10px] sm:text-xs text-[#94A3B8] pl-2 border-l border-white/10 group-hover:text-slate-300 transition-colors">
           {tech.category}
         </span>
-      </div>
+
+        <!-- Click Indicator Arrow -->
+        <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-[#38BDF8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+        </svg>
+      </a>
     ))}
   </div>
 </div>
 
 <style>
   .marquee-track {
-    animation: scroll-left 35s linear infinite;
-    will-change: transform;
+    animation: scroll-left 42s linear infinite;
   }
 
+  /* Pause ticker smoothly on track or card hover */
   .marquee-track:hover {
     animation-play-state: paused;
   }
@@ -71,13 +328,6 @@ const marqueeList = [...techItems, ...techItems];
     }
     100% {
       transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none;
-      overflow-x: auto;
     }
   }
 </style>

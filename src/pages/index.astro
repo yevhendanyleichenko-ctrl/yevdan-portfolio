@@ -1,134 +1,146 @@
 ---
-// index.astro
+// index.astro - Home Page
 import Layout from '../layouts/Layout.astro';
-import CaseCard from '../components/CaseCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Marquee from '../components/Marquee.astro';
-import { getCollection } from 'astro:content';
+import projectsData from '../data/projects.json';
+import insightsData from '../data/insights.json';
 
-const allCases = await getCollection('cases');
-const featuredCases = allCases.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+// Top 3 featured projects
+const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3);
 
+// Latest 2 insights
+const latestInsights = insightsData.slice(0, 2);
+
+// Exact version-agnostic 4-category tech stack
 const techCategories = [
   {
-    title: "Core Automation",
-    skills: ["n8n (Self-Hosted / Cloud)", "Make.com", "Zapier"]
+    title: "Workflow & Integration Engines",
+    icon: "⚡",
+    skills: ["n8n", "Make", "Zapier", "REST APIs", "Webhooks"]
   },
   {
-    title: "AI & Voice",
-    skills: ["OpenAI API", "Anthropic (Claude)", "Google Gemini", "MCP (Model Context Protocol)", "ElevenLabs", "Whisper", "Voiceflow"]
+    title: "AI & Agentic Systems",
+    icon: "🤖",
+    skills: ["OpenAI API", "Anthropic Claude API", "Google Gemini API", "AI Agents & Multi-Agent Workflows", "RAG & Context Engineering"]
   },
   {
-    title: "CRM & Databases",
-    skills: ["HubSpot", "Pipedrive", "ActiveCampaign", "Airtable", "SmartSuite"]
+    title: "CRM & Revenue Operations",
+    icon: "📈",
+    skills: ["HubSpot", "Pipedrive", "ActiveCampaign", "Klaviyo", "Google Workspace"]
   },
   {
-    title: "Engineering & API",
-    skills: ["REST API", "Webhooks", "WebSockets", "Slack Block Kit (HITL)", "Git/GitHub", "Prompt Security & Data Sanitization"]
+    title: "Infrastructure & Collaboration",
+    icon: "🛠️",
+    skills: ["GitHub", "Slack API & Block Kit", "Notion", "JavaScript / JSON", "Self-Hosted / Docker Environments"]
   }
 ];
 
-const services = [
+const solvingCards = [
   {
-    icon: "🤖",
-    title: "AI Agents & Autonomous Pipelines",
-    description: "Multi-agent workflows, intelligent document processors, and LLM classifiers that enforce schema validation, guard against prompt injection, and execute multi-step business decisions."
+    title: "Autonomous AI Agents & Decision Pipelines",
+    description: "Multi-step workflows with strict structured schema validation, context fencing against prompt injection, and zero-hallucination guardrails for enterprise operations.",
+    badge: "AI & Agents"
   },
   {
-    icon: "🎙️",
-    title: "Voice Agents & Conversational AI",
-    description: "Enterprise voice and text agents built with Voiceflow, ElevenLabs, and Whisper to automate inbound customer triage, booking, and pre-sales qualification 24/7."
+    title: "End-to-End Workflow & Integration Engines",
+    description: "Automated business logic connecting your tech stack seamlessly with real-time error handling, exponential backoff retries, and instant Slack/Telegram alerting.",
+    badge: "Automation"
   },
   {
-    icon: "📈",
-    title: "Sales RevOps & Relational Databases",
-    description: "High-performance database setups in Airtable and SmartSuite synchronized with HubSpot, Pipedrive, and ActiveCampaign for automated lead enrichment and pipeline hygiene."
+    title: "B2B RevOps & Relational Data Hygiene",
+    description: "Bi-directional synchronization between CRMs and operational databases with automated deduplication, loop prevention, and high-fidelity record governance.",
+    badge: "Revenue Ops"
   }
 ];
 ---
 
 <Layout
-  title="Yevhen Danyleichenko — AI Automation Engineer & Workflow Architect"
-  description="AI Automation Engineer & Workflow Architect based in Ireland (EU). Over 3 years experience building autonomous AI agents, Voiceflow bots, and secure self-hosted n8n pipelines."
+  title="Yevhen Danyleichenko — Intelligent Business Automation & AI Systems"
+  description="I design and build custom end-to-end workflows, autonomous AI agents, and seamless CRM ecosystems that replace manual operations and scale with your business."
 >
-  <!-- BLOCK 1: HERO SECTION -->
+  <!-- SECTION 1: HERO SECTION -->
   <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-    <!-- Glow background effect -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <!-- Background Ambient Glow -->
+    <div class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-sky-500/[0.07] rounded-full blur-[120px] -z-10"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Left Column: Presentation & CTA -->
-        <div class="lg:col-span-8 space-y-6">
-          <!-- Status badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>Based in Ireland (EU) 🇮🇪 | Open to Global B2B Projects & Full-Time / Contract Roles</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Column: Presentation & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Availability Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>🟢 Available for Automation Audits & Custom Workflows</span>
           </div>
 
-          <!-- Headline -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1]">
-            Yevhen Danyleichenko <br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">AI Automation Engineer & Workflow Architect</span>.
+          <!-- Headline (Tool-Agnostic & High-Impact) -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F8FAFC] leading-[1.12]">
+            Architecting Intelligent <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-cyan-300 to-[#2DD4BF]">
+              Business Automation & AI Systems
+            </span>
           </h1>
 
-          <!-- Education & Credentials Pill -->
-          <div class="inline-flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 py-1">
-            <span class="text-emerald-500 font-bold">🎓</span>
-            <span>Master’s Degree in Automation (Irish NFQ Level 9) • Certified Marketing & CRM Automation Specialist (2025)</span>
-          </div>
-
-          <!-- Value Prop -->
-          <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Over 3 years of hands-on engineering experience developing autonomous AI agents, conversational voice bots, CRM integrations, and resilient self-hosted n8n pipelines that eliminate manual bottlenecks for high-growth businesses.
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
+            I design and build custom end-to-end workflows, autonomous AI agents, and seamless CRM ecosystems that replace manual operations and scale with your business.
           </p>
 
           <!-- Dual CTA Buttons -->
           <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <!-- Primary: For Clients -->
+            <!-- Primary CTA -->
             <a
-              href="#contact"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 shadow-md hover:shadow-emerald-500/25 transition-all text-sm active:scale-98"
+              href="/projects"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all text-sm shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] active:scale-98"
             >
-              <span>Book a Process Audit / Automate Workflow</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <span>Explore Workflows</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </a>
 
-            <!-- Secondary: For Recruiters / CTOs -->
+            <!-- Secondary CTA -->
             <a
-              href="/cv"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-700/80 border border-zinc-200 dark:border-dark-border transition-all text-sm active:scale-98"
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-[#F8FAFC] bg-[rgba(17,25,45,0.7)] hover:bg-[rgba(23,34,60,0.85)] border border-white/10 hover:border-sky-500/40 transition-all text-sm active:scale-98"
             >
-              <span>Explore CV & Experience (Irish NFQ Level 9)</span>
-              <svg class="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Contact Direct</span>
+              <svg class="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
             </a>
           </div>
         </div>
 
-        <!-- Right Column: Professional Portrait Photo -->
-        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+        <!-- Right Column: Portrait Blended with Cyan Ambient Glow -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="relative group w-full max-w-xs sm:max-w-sm">
-            <!-- Ambient Glow Aura -->
-            <div class="absolute -inset-1.5 bg-gradient-to-tr from-emerald-500/30 via-cyan-500/20 to-emerald-500/10 rounded-3xl blur-2xl opacity-70 group-hover:opacity-100 transition duration-500 -z-10"></div>
+            <!-- Subtle Cyan/Blue Ambient Glow Behind Frame -->
+            <div class="absolute -inset-2 bg-gradient-to-tr from-[#38BDF8]/30 via-sky-600/20 to-[#2DD4BF]/20 rounded-3xl blur-2xl opacity-75 group-hover:opacity-100 transition duration-500 -z-10"></div>
 
-            <!-- Portrait Frame -->
-            <div class="relative rounded-3xl overflow-hidden border border-zinc-200/90 dark:border-dark-border/90 bg-zinc-100 dark:bg-dark-card shadow-2xl">
+            <!-- Portrait Frame Blended into #090E1A -->
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-[#090E1A] shadow-2xl">
               <img
                 src="/images/yevhen-danyleichenko.jpg"
                 alt="Yevhen Danyleichenko — AI Automation Engineer & Workflow Architect"
                 width="400"
                 height="490"
-                class="w-full h-auto object-cover object-top aspect-[4/5] transform group-hover:scale-102 transition duration-500"
+                class="w-full h-auto object-cover object-top aspect-[4/5] transform group-hover:scale-[1.02] transition duration-500 opacity-95"
                 loading="eager"
               />
 
+              <!-- Gradient Blend at Bottom to merge with #090E1A -->
+              <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090E1A] via-[#090E1A]/60 to-transparent pointer-events-none"></div>
+
               <!-- Floating Live Card Overlay -->
-              <div class="absolute bottom-3 inset-x-3 p-2.5 rounded-xl backdrop-blur-md bg-white/85 dark:bg-dark-bg/85 border border-zinc-200/80 dark:border-dark-border/80 flex items-center justify-between text-xs shadow-sm">
+              <div class="absolute bottom-3 inset-x-3 p-3 rounded-xl backdrop-blur-md bg-[rgba(11,19,43,0.85)] border border-white/10 flex items-center justify-between text-xs shadow-lg">
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span class="font-sans font-semibold text-zinc-900 dark:text-zinc-100">Yevhen Danyleichenko</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-sans font-semibold text-[#F8FAFC]">Yevhen Danyleichenko</span>
                 </div>
-                <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
-                  Irish NFQ 9
+                <span class="font-mono text-[10px] text-[#38BDF8] font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20">
+                  AI Automation
                 </span>
               </div>
             </div>
@@ -138,25 +150,104 @@ const services = [
     </div>
   </section>
 
-  <!-- MOVING TICKER / MARQUEE (Inspired by Koder.com) -->
+  <!-- SECTION 2: PROJECTS (Moved directly below Hero) -->
+  <section id="projects" class="py-20 border-y border-white/[0.06] bg-[#090E1A]/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">Projects</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+            Custom automation architectures and AI workflows built for real business operations
+          </h2>
+          <p class="text-[#94A3B8] text-sm sm:text-base">
+            Interactive blueprints, step execution pipelines, and quantifiable ROI benchmarks.
+          </p>
+        </div>
+
+        <a
+          href="/projects"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-[#38BDF8] hover:text-sky-300 transition-colors whitespace-nowrap"
+        >
+          <span>View All Workflows by Industry</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Featured Project Cards Grid -->
+      {featuredProjects.length > 0 ? (
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      ) : (
+        <div class="glass-card p-10 sm:p-14 text-center rounded-3xl border border-white/10 space-y-4 max-w-2xl mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-2xl flex items-center justify-center mx-auto text-[#38BDF8]">
+            ⚡
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">Case Studies in Preparation</h3>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Real production case studies are being ingested, benchmarked, and sanitized directly from live n8n pipelines. New verified case studies will be published here gradually.
+          </p>
+          <div class="pt-2">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all shadow-md active:scale-95"
+            >
+              <span>Book a Process Audit to Discuss Your Automation</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      )}
+
+      <!-- Centered View All Button (Shown only when projects exist) -->
+      {featuredProjects.length > 0 && (
+        <div class="pt-6 flex justify-center">
+          <a
+            href="/projects"
+            class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all text-sm shadow-md hover:shadow-[0_0_25px_rgba(56,189,248,0.35)] active:scale-98"
+          >
+            <span>View All Workflows by Industry →</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- MOVING TICKER / MARQUEE -->
   <Marquee />
 
-  <!-- BLOCK 2: TECH STACK & ECOSYSTEM -->
-  <section class="py-14 border-b border-zinc-200/80 dark:border-dark-border/80 bg-zinc-50/50 dark:bg-dark-card/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-semibold">
-          Engineered With Modern Technology Stack
+  <!-- SECTION 3: TOOLS & INFRASTRUCTURE (#tools) -->
+  <section id="tools" class="py-20 border-b border-white/[0.06] bg-[#090E1A]/40 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-2xl space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">Engineered Stack</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+          Tools & Infrastructure
         </h2>
+        <p class="text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+          The verified, version-agnostic technologies and developer environments I orchestrate in production.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {techCategories.map((cat) => (
-          <div class="p-5 rounded-xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border space-y-3">
-            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-200 font-mono text-emerald-600 dark:text-emerald-400">{cat.title}</h3>
-            <div class="flex flex-wrap gap-1.5">
+          <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-xl text-[#38BDF8]">
+                {cat.icon}
+              </div>
+              <h3 class="text-base font-bold text-[#F8FAFC]">{cat.title}</h3>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
               {cat.skills.map((skill) => (
-                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-mono text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-dark-border">
+                <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-mono text-slate-300 bg-white/5 border border-white/10">
                   {skill}
                 </span>
               ))}
@@ -167,108 +258,93 @@ const services = [
     </div>
   </section>
 
-  <!-- BLOCK 3: WHAT I SOLVE -->
-  <section id="services" class="py-20 border-b border-zinc-200/80 dark:border-dark-border/80">
+  <!-- SECTION 4: WHAT I SOLVE -->
+  <section class="py-20 border-b border-white/[0.06]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <div class="max-w-2xl space-y-3">
-        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Core Expertise</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#2DD4BF] font-semibold">Core Expertise</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
           What I Solve for B2B Operations
         </h2>
-        <p class="text-zinc-600 dark:text-zinc-400 text-base">
-          Practical automation solutions that improve efficiency, streamline business operations, and scale revenue pipelines.
+        <p class="text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+          Transforming repetitive human bottlenecks into deterministic, self-healing automated workflows with measured business ROI.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {services.map((item) => (
-          <div class="p-7 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border hover:border-emerald-500/40 transition-all space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-2xl flex items-center justify-center">
-              {item.icon}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        {solvingCards.map((card) => (
+          <div class="glass-card p-7 rounded-2xl flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
+                {card.badge}
+              </span>
+              <h3 class="text-xl font-bold text-[#F8FAFC]">{card.title}</h3>
+              <p class="text-sm text-[#94A3B8] leading-relaxed">{card.description}</p>
             </div>
-            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">{item.title}</h3>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.description}</p>
+            <div class="pt-2 text-xs font-mono text-[#38BDF8] flex items-center gap-1 font-semibold">
+              <span>Deterministic architecture</span>
+              <span>→</span>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- BLOCK 4: FEATURED CASE STUDIES -->
-  <section id="cases" class="py-20 border-b border-zinc-200/80 dark:border-dark-border/80 bg-zinc-50/40 dark:bg-dark-card/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+  <!-- SECTION 5: LATEST INSIGHTS (Preview 2) -->
+  <section class="py-20 border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-3">
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Verified Case Studies</span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Real Systems. Measured ROI.
+          <span class="text-xs font-mono uppercase tracking-widest text-[#2DD4BF] font-semibold">Engineering Journal</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+            Latest Insights & News
           </h2>
-          <p class="text-zinc-600 dark:text-zinc-400 text-sm">
-            Interactive blueprints and architectures tested in live environments.
+          <p class="text-[#94A3B8] text-sm">
+            Technical writeups on prompt injection defenses, self-hosted infrastructure, and HITL patterns.
           </p>
         </div>
 
         <a
-          href="/cases"
-          class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors"
+          href="/insights"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-[#2DD4BF] hover:text-teal-300 transition-colors"
         >
-          <span>Browse All Case Studies</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          <span>Browse All Insights</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {featuredCases.map((c) => (
-          <CaseCard caseItem={c} />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {latestInsights.map((insight) => (
+          <article class="glass-card p-7 rounded-2xl flex flex-col justify-between space-y-4 group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
+                  {insight.category}
+                </span>
+                <span>{insight.readTime}</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors">
+                <a href={`/insights/${insight.slug}`}>
+                  {insight.title}
+                </a>
+              </h3>
+              <p class="text-sm text-[#94A3B8] leading-relaxed line-clamp-3">
+                {insight.excerpt}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-500">{insight.publishedAt}</span>
+              <a href={`/insights/${insight.slug}`} class="text-[#38BDF8] hover:text-sky-300 font-semibold flex items-center gap-1">
+                <span>Read Full Analysis</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BLOCK 5: ABOUT & ENGINEERING APPROACH -->
-  <section class="py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Engineering Philosophy</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
-            Why Architecture & Reliability Matter More Than "Just Connecting Apps"
-          </h2>
-          <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Anyone can connect two SaaS apps with basic webhooks. When systems handle sensitive applicant records, pre-sales leads, or high-volume voice interactions, reliability, data hygiene, and security become paramount.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs text-zinc-600 dark:text-zinc-300 font-mono">
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-500">✓</span> Zero-trust input sanitization & prompt injection defense
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-500">✓</span> Automated Slack / Telegram failure alerting
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-500">✓</span> Human-in-the-loop decision points before external actions
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-500">✓</span> Relational database integrity (Airtable / SmartSuite)
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 flex flex-col gap-3">
-          <a
-            href="/cv"
-            class="w-full py-3 px-5 rounded-xl font-semibold text-center text-sm text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-          >
-            Read Full CV & Experience Matrix
-          </a>
-          <a
-            href="https://linkedin.com/in/yevhen-danyleichenko/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3 px-5 rounded-xl font-semibold text-center text-sm text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-dark-border hover:border-emerald-500/50 transition-colors"
-          >
-            Connect on LinkedIn
-          </a>
-        </div>
       </div>
     </div>
   </section>

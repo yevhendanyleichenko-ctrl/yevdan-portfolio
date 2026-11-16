@@ -1,0 +1,260 @@
+---
+// about.astro - Bio, Portrait, Architectural Approach & Experience Timeline
+import Layout from '../layouts/Layout.astro';
+
+const architecturalSteps = [
+  {
+    step: "01",
+    name: "Audit",
+    tagline: "Bottleneck Discovery & API Mapping",
+    description: "Deep dive into your team's manual routines, SaaS sprawl, and data flows. I identify where human hours are leaked, evaluate API rate limits, audit data sanitization vulnerabilities, and define concrete ROI milestones before writing a single node.",
+    deliverables: ["Process Bottleneck Map", "API Feasibility & Rate Limit Audit", "Zero-Trust Security Assessment", "Target ROI Projections"]
+  },
+  {
+    step: "02",
+    name: "Build",
+    tagline: "Resilient Self-Hosted Pipelines & Guardrails",
+    description: "Constructing modular workflows in self-hosted n8n running on isolated Docker containers. Incorporating strict JSON schema validation, XML prompt fencing against adversarial prompt injections, and interactive Slack Block Kit gateways for Human-in-the-Loop oversight.",
+    deliverables: ["Modular n8n Workflow Blueprint", "Prompt Injection Defense Layer", "Interactive Slack Decision Cards", "Automated Error Triage & Telegram Alerts"]
+  },
+  {
+    step: "03",
+    name: "Handover",
+    tagline: "Zero-Downtime Deployment & Team Enablement",
+    description: "Deploying production endpoints behind Cloudflare Tunnels with strict rate limiting. Providing comprehensive video walkthroughs, system diagrams, and interactive test harnesses so your team can confidently run, monitor, and scale the automation.",
+    deliverables: ["Full Architectural Documentation", "Video Walkthrough & Ops Guide", "Automated Test Payloads", "Ongoing Health Monitoring Handover"]
+  }
+];
+
+const timeline = [
+  {
+    period: "2023 — Present",
+    role: "AI Automation Engineer & Workflow Architect",
+    company: "Independent Consultant / Remote B2B Specialist",
+    location: "Ireland (EU) 🇮🇪 • Remote Worldwide",
+    points: [
+      "Architected autonomous n8n workflows, Voiceflow conversational agents, and multi-agent RAG systems for international B2B clients.",
+      "Engineered automated candidate evaluation pipelines saving 12+ recruiter hours weekly while strictly neutralizing resume prompt injections.",
+      "Synchronized high-volume enterprise CRM records across HubSpot, Pipedrive, and SmartSuite with custom collision prevention logic.",
+      "Self-hosted secure n8n instances on Linux VPS infrastructure behind Cloudflare Zero Trust Tunnels."
+    ]
+  },
+  {
+    period: "2021 — 2023",
+    role: "Marketing & CRM Automation Specialist",
+    company: "B2B Growth & Ops Consultancy",
+    location: "Remote",
+    points: [
+      "Engineered complex lifecycle marketing sequences, lead scoring models, and behavioral triggers across ActiveCampaign, HubSpot, and Zapier.",
+      "Built relational Airtable & SmartSuite operational databases managing thousands of customer pipelines and partner relationships.",
+      "Reduced inbound lead qualification latency from 12+ hours to under 3 minutes via automated webhook listeners."
+    ]
+  },
+  {
+    period: "Education & Certifications",
+    role: "Master’s Degree in Automation (Irish NFQ Level 9 Equivalent)",
+    company: "Higher Educational Institution",
+    location: "Recognised under Irish National Framework of Qualifications (NFQ Level 9)",
+    points: [
+      "Specialized in automated control systems, computer logic, data structures, and deterministic state architectures.",
+      "Certified Marketing & CRM Automation Specialist (2025).",
+      "Continuous deep technical focus on AI Agent Protocols (MCP), LLM Security Guardrails, and Docker Infrastructure."
+    ]
+  }
+];
+---
+
+<Layout
+  title="About Yevhen Danyleichenko | AI Automation Engineer & CV"
+  description="Learn about Yevhen Danyleichenko: AI Automation Engineer & Workflow Architect based in Ireland (EU). Master's in Automation (Irish NFQ Level 9). Discover the 3-step Audit -> Build -> Handover approach."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16">
+    
+    <!-- 1. BIO & PORTRAIT HEADER -->
+    <section class="flex flex-col sm:flex-row items-center sm:items-start gap-8 pb-12 border-b border-white/10">
+      <!-- Portrait Frame with Cyan Glow -->
+      <div class="relative group shrink-0">
+        <div class="absolute -inset-1.5 bg-gradient-to-tr from-[#38BDF8]/40 via-sky-500/20 to-[#2DD4BF]/30 rounded-3xl blur-xl opacity-80 group-hover:opacity-100 transition duration-500 -z-10"></div>
+        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border border-white/15 bg-[#090E1A] shadow-xl">
+          <img
+            src="/images/yevhen-danyleichenko.jpg"
+            alt="Yevhen Danyleichenko — AI Automation Engineer & Workflow Architect"
+            width="200"
+            height="200"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <!-- Bio Overview -->
+      <div class="space-y-4 text-center sm:text-left flex-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Recognised Irish NFQ Level 9 Master's Degree</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F8FAFC]">
+          Yevhen Danyleichenko
+        </h1>
+
+        <p class="text-base sm:text-lg font-mono text-[#38BDF8] font-semibold">
+          AI Automation Engineer & Workflow Architect
+        </p>
+
+        <p class="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+          I design and implement deterministic, high-security automation pipelines and AI agents for founders, operations leaders, and fast-moving teams. My background combines deep academic training in computer automation with over three years of production experience orchestrating n8n, LLM APIs, and relational CRM systems.
+        </p>
+
+        <!-- Quick Info & Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs font-mono">
+          <a
+            href="/cv.pdf"
+            download
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all shadow-md active:scale-95 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download CV (PDF)</span>
+          </a>
+
+          <a
+            href="https://linkedin.com/in/yevhen-danyleichenko/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-300 glass-card hover:border-sky-400/40 hover:text-white transition-all"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            href="https://github.com/yevdan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-300 glass-card hover:border-sky-400/40 hover:text-white transition-all"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ARCHITECTURAL APPROACH (Audit -> Build -> Handover) -->
+    <section class="space-y-8">
+      <div class="space-y-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">Engineering Methodology</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]">
+          The 3-Stage Architectural Approach
+        </h2>
+        <p class="text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+          How every production automation is researched, engineered, and transitioned to your team.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {architecturalSteps.map((item) => (
+          <div class="glass-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-2xl font-black text-[#38BDF8]/40">
+                  {item.step}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
+                  {item.name}
+                </span>
+              </div>
+              <h3 class="text-base font-bold text-[#F8FAFC]">
+                {item.tagline}
+              </h3>
+              <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+
+            <!-- Deliverables -->
+            <div class="pt-3 border-t border-white/5 space-y-1.5 text-xs font-mono text-slate-300">
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">Key Deliverables:</span>
+              {item.deliverables.map((d) => (
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[#2DD4BF]">✓</span>
+                  <span>{d}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE TIMELINE -->
+    <section class="space-y-8 pt-4">
+      <div class="space-y-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#2DD4BF] font-semibold">Track Record</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]">
+          Experience & Education Matrix
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        {timeline.map((entry) => (
+          <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-[#F8FAFC]">{entry.role}</h3>
+                <div class="text-xs sm:text-sm font-mono text-[#38BDF8]">{entry.company}</div>
+              </div>
+              <div class="text-xs font-mono text-slate-400 sm:text-right">
+                <div class="text-[#2DD4BF] font-semibold">{entry.period}</div>
+                <div>{entry.location}</div>
+              </div>
+            </div>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-[#94A3B8]">
+              {entry.points.map((pt) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#38BDF8] shrink-0 mt-0.5">▹</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. BOTTOM DOWNLOAD & CONTACT ACTION -->
+    <section class="glass-card p-8 sm:p-10 rounded-3xl border border-sky-500/30 text-center space-y-4">
+      <h3 class="text-2xl font-bold text-[#F8FAFC]">
+        Need a verified AI Automation Engineer for your roadmap?
+      </h3>
+      <p class="text-sm text-[#94A3B8] max-w-xl mx-auto">
+        Available for full-time roles, contract workflow engineering, and bespoke process architecture audits.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/cv.pdf"
+          download
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 text-sm shadow-md transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download Formal CV (PDF)</span>
+        </a>
+
+        <a
+          href="/#contact"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-[#F8FAFC] glass-card hover:border-sky-400/40 text-sm transition-all active:scale-95"
+        >
+          <span>Discuss Open Roles / Projects</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</Layout>

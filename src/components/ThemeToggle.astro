@@ -26,6 +26,11 @@
 
     function syncIcons() {
       const isDark = document.documentElement.classList.contains('dark');
+      const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+      if (metaColorScheme) {
+        metaColorScheme.setAttribute('content', isDark ? 'dark' : 'light');
+      }
+
       if (lightIcon && darkIcon) {
         if (isDark) {
           lightIcon.classList.remove('hidden');
@@ -42,12 +47,15 @@
     if (themeToggleBtn) {
       themeToggleBtn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.contains('dark');
+        const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
         if (isDark) {
           document.documentElement.classList.remove('dark');
           localStorage.setItem('theme', 'light');
+          if (metaColorScheme) metaColorScheme.setAttribute('content', 'light');
         } else {
           document.documentElement.classList.add('dark');
           localStorage.setItem('theme', 'dark');
+          if (metaColorScheme) metaColorScheme.setAttribute('content', 'dark');
         }
         syncIcons();
       });

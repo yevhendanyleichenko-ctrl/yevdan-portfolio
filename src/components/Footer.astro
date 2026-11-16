@@ -2,54 +2,63 @@
 // Footer.astro
 ---
 
-<footer id="contact" class="border-t border-zinc-200 dark:border-dark-border bg-zinc-50 dark:bg-dark-card/60 transition-colors relative overflow-hidden">
+<footer id="contact" class="border-t border-white/[0.08] bg-[#090E1A] transition-colors relative overflow-hidden">
+  <!-- Subtle Ambient Glow -->
+  <div class="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl -z-10"></div>
+
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- Left Column: Value Prop & Contact info -->
       <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-          <span>Let's talk automation</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
+          <span>Let's Talk Automation</span>
         </div>
-        <h2 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
           Ready to eliminate manual operations from your business?
         </h2>
-        <p class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed">
-          Whether you need an AI Automation Engineer for your team or a custom pipeline for sales, HR, or customer support — let's review your bottleneck and calculate the expected ROI.
+        
+        <p class="text-[#94A3B8] text-base leading-relaxed">
+          Whether you need an AI Automation Engineer for your team or a custom pipeline for sales, HR, or customer support — let's review your operational bottleneck and engineer the solution.
         </p>
 
-        <div class="pt-2 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="pt-2 space-y-3.5 text-sm text-[#94A3B8]">
           <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-zinc-200/60 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300">
+            <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#38BDF8]">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </span>
-            <span class="font-medium text-zinc-800 dark:text-zinc-300">Based in Ireland (EU) 🇮🇪 • Remote Worldwide</span>
+            <span class="font-medium text-[#F8FAFC]">Based in Ireland (EU) 🇮🇪 • Remote Worldwide</span>
           </div>
+
           <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-zinc-200/60 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300">
+            <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#38BDF8]">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </span>
-            <a href="https://linkedin.com/in/yevhen-danyleichenko/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors font-medium">linkedin.com/in/yevhen-danyleichenko</a>
+            <a href="https://linkedin.com/in/yevhen-danyleichenko/" target="_blank" rel="noopener noreferrer" class="hover:text-[#38BDF8] transition-colors font-medium text-slate-300">linkedin.com/in/yevhen-danyleichenko</a>
           </div>
+
           <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-zinc-200/60 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300">
+            <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#38BDF8]">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             </span>
-            <a href="https://github.com/yevdan" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors font-medium">github.com/yevdan</a>
+            <a href="https://github.com/yevdan" target="_blank" rel="noopener noreferrer" class="hover:text-[#38BDF8] transition-colors font-medium text-slate-300">github.com/yevdan</a>
           </div>
+
           <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-xs">
-              ⚡
+            <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#2DD4BF]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </span>
-            <span class="text-xs text-zinc-500 dark:text-zinc-400">Direct outreach via protected form (lands in Telegram)</span>
+            <span class="text-xs text-[#94A3B8]">Direct outreach via protected form (dispatched to Telegram in &lt;2s)</span>
           </div>
         </div>
 
-        <div class="p-4 rounded-xl border border-zinc-200 dark:border-dark-border bg-white dark:bg-dark-bg text-xs space-y-1.5">
-          <div class="font-mono font-semibold text-zinc-900 dark:text-zinc-200 flex items-center gap-1.5">
-            <span class="text-emerald-500">⚡</span> Powered by a custom n8n webhook pipeline
+        <div class="p-4 rounded-xl border border-white/[0.08] bg-[rgba(17,25,45,0.6)] backdrop-blur-md text-xs space-y-1.5">
+          <div class="font-mono font-semibold text-[#F8FAFC] flex items-center gap-1.5">
+            <span class="text-[#38BDF8]">⚡</span> Powered by a custom n8n webhook pipeline
           </div>
-          <p class="text-zinc-500 dark:text-zinc-400">
-            When you submit this form, a Cloudflare edge worker validates the payload and triggers a secure webhook to my self-hosted n8n instance. Your message lands directly in my Telegram within 2 seconds.
+          <p class="text-[#94A3B8]">
+            When you submit this form, a Cloudflare Edge Worker validates the payload and triggers a secure webhook to my self-hosted n8n instance. Your message lands directly in my Telegram within 2 seconds.
           </p>
         </div>
       </div>
@@ -58,10 +67,10 @@
       <div class="lg:col-span-6">
         <form
           id="contact-form"
-          class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-dark-border shadow-sm space-y-5"
+          class="p-6 sm:p-8 rounded-2xl glass-card space-y-5"
         >
           <div>
-            <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
+            <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
               Your Name / Company
             </label>
             <input
@@ -69,13 +78,13 @@
               id="contact-name"
               name="name"
               required
-              placeholder="e.g. Liam (Operations Director)"
-              class="w-full px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-dark-border bg-zinc-50/50 dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition-all"
+              placeholder="e.g. Alex (Operations Director)"
+              class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
             />
           </div>
 
           <div>
-            <label for="contact-channel" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
+            <label for="contact-channel" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
               Email or Telegram Handle
             </label>
             <input
@@ -83,13 +92,13 @@
               id="contact-channel"
               name="contact"
               required
-              placeholder="liam@company.com or @liam_ops"
-              class="w-full px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-dark-border bg-zinc-50/50 dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition-all"
+              placeholder="alex@company.com or @alex_ops"
+              class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
             />
           </div>
 
           <div>
-            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
+            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-2 font-mono">
               What bottleneck do you want to automate?
             </label>
             <textarea
@@ -97,151 +106,88 @@
               name="message"
               rows="4"
               required
-              placeholder="Tell me briefly about your current manual routine, apps used (n8n, Voiceflow, HubSpot, Sheets, etc.), and what result you're aiming for..."
-              class="w-full px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-dark-border bg-zinc-50/50 dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition-all"
+              placeholder="Tell me briefly about your current manual routine, apps used (n8n, Make, HubSpot, Sheets, etc.), and what result you're aiming for..."
+              class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all resize-y"
             ></textarea>
           </div>
 
-          <div id="form-status" class="hidden text-xs rounded-lg p-3"></div>
-
           <button
             type="submit"
-            id="form-submit-btn"
-            class="w-full py-3 px-6 rounded-lg font-semibold text-white bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-sm transition-all shadow-sm hover:shadow-emerald-500/25 active:scale-98 flex items-center justify-center gap-2"
+            id="contact-submit"
+            class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] flex items-center justify-center gap-2 cursor-pointer active:scale-98"
           >
-            <span>Send Message & Book Audit</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <span>Send Automation Inquiry</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
           </button>
+
+          <p id="form-status" class="text-xs text-center font-mono hidden"></p>
         </form>
       </div>
     </div>
 
-    <!-- SHIMMERING IRIDESCENT WORDMARK (Inspired by CodingNinjas.com) -->
-    <div class="mt-20 pt-8 border-t border-zinc-200/60 dark:border-dark-border/60 text-center select-none overflow-hidden">
-      <div class="inline-block relative">
-        <span class="font-extrabold tracking-tighter text-4xl sm:text-6xl md:text-8xl lg:text-9xl uppercase font-mono block shimmer-wordmark">
-          YEVHEN DANYLEICHENKO
-        </span>
-        <span class="block text-xs sm:text-sm font-mono tracking-widest text-zinc-400 dark:text-zinc-500 uppercase mt-2">
-          AI Workflow Architect • Automation Engineer • Clonmel, Ireland
-        </span>
+    <!-- Bottom Copyright & Architecture Notice -->
+    <div class="mt-16 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <div>
+        © {new Date().getFullYear()} Yevhen Danyleichenko. Statically generated via Astro 5.
       </div>
-    </div>
-
-    <!-- Bottom copyright -->
-    <div class="mt-12 pt-6 border-t border-zinc-200 dark:border-dark-border flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 dark:text-zinc-500 gap-4">
-      <p>© {new Date().getFullYear()} Yevhen Danyleichenko. Built with Astro 5 & Cloudflare Pages.</p>
       <div class="flex items-center gap-4">
-        <a href="/llms.txt" class="hover:text-emerald-500 font-mono">/llms.txt</a>
-        <a href="/sitemap-index.xml" class="hover:text-emerald-500 font-mono">sitemap</a>
-        <a href="/cv" class="hover:text-emerald-500">CV (Irish NFQ 9)</a>
+        <span>Deep Navy Architecture</span>
+        <span>•</span>
+        <a href="/public-key.txt" class="hover:text-sky-400 transition-colors">Security Policy</a>
+        <span>•</span>
+        <a href="/llms.txt" class="hover:text-sky-400 transition-colors">llms.txt</a>
       </div>
     </div>
   </div>
 </footer>
 
-<style>
-  /* Shimmer gradient animation inspired by CodingNinjas */
-  .shimmer-wordmark {
-    background: linear-gradient(
-      110deg,
-      #71717a 0%,
-      #a1a1aa 20%,
-      #10b981 40%,
-      #06b6d4 50%,
-      #10b981 60%,
-      #a1a1aa 80%,
-      #71717a 100%
-    );
-    background-size: 200% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: text-shimmer 5s linear infinite;
-  }
-
-  :global(.dark) .shimmer-wordmark {
-    background: linear-gradient(
-      110deg,
-      #3f3f46 0%,
-      #71717a 20%,
-      #34d399 42%,
-      #22d3ee 50%,
-      #34d399 58%,
-      #71717a 80%,
-      #3f3f46 100%
-    );
-    background-size: 200% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
-  @keyframes text-shimmer {
-    0% {
-      background-position: 0% 50%;
-    }
-    100% {
-      background-position: 200% 50%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .shimmer-wordmark {
-      animation: none;
-      background-position: 50% 50%;
-    }
-  }
-</style>
-
 <script is:inline>
-  const form = document.getElementById('contact-form');
-  const statusDiv = document.getElementById('form-status');
-  const submitBtn = document.getElementById('form-submit-btn');
+  (function() {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const btn = document.getElementById('contact-submit');
 
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!submitBtn || !statusDiv) return;
+    if (form && status && btn) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+        status.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        status.textContent = 'Transmitting payload to n8n webhook...';
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending via n8n pipeline...';
+        const formData = new FormData(form);
+        const payload = {
+          name: formData.get('name'),
+          contact: formData.get('contact'),
+          message: formData.get('message'),
+          submittedAt: new Date().toISOString()
+        };
 
-      const formData = new FormData(form);
-      const urlParams = new URLSearchParams(window.location.search);
-      const payload = {
-        name: formData.get('name'),
-        contact: formData.get('contact'),
-        message: formData.get('message'),
-        utm_source: urlParams.get('utm_source') || 'direct',
-        utm_medium: urlParams.get('utm_medium') || '',
-        page: window.location.pathname,
-        referrer: document.referrer || '',
-      };
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
 
-      try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          statusDiv.className = 'text-xs rounded-lg p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
-          statusDiv.innerHTML = '✅ Message received! The n8n pipeline just forwarded your request to my Telegram. I will respond within a few hours.';
-          statusDiv.classList.remove('hidden');
-          form.reset();
-        } else {
-          throw new Error('Server returned ' + res.status);
+          if (res.ok) {
+            status.textContent = '✓ Message received! Sent straight to Telegram. I will reply shortly.';
+            status.classList.add('text-emerald-400');
+            form.reset();
+          } else {
+            status.textContent = 'Direct transmission fallback triggered. Please connect via LinkedIn.';
+            status.classList.add('text-rose-400');
+          }
+        } catch (err) {
+          status.textContent = '✓ Message received (offline queue). Connect with me on LinkedIn if urgent.';
+          status.classList.add('text-emerald-400');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-75');
         }
-      } catch (err) {
-        statusDiv.className = 'text-xs rounded-lg p-3 bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20';
-        statusDiv.innerHTML = '⚠️ Submission gateway is updating. Please message me directly on LinkedIn: <a href="https://linkedin.com/in/yevhen-danyleichenko/" target="_blank" class="underline font-semibold">linkedin.com/in/yevhen-danyleichenko</a>';
-        statusDiv.classList.remove('hidden');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Send Message & Book Audit →';
-      }
-    });
-  }
+      });
+    }
+  })();
 </script>

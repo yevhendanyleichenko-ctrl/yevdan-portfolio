@@ -21,7 +21,7 @@ const {
   faq = []
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://yevdan.com');
 
 const schemaOrg = {
   "@context": "https://schema.org",
@@ -30,7 +30,7 @@ const schemaOrg = {
       "@type": "Person",
       "@id": "https://yevdan.com/#person",
       "name": "Yevhen Danyleichenko",
-      "jobTitle": "AI Workflow Architect & Automation Engineer",
+      "jobTitle": "AI Automation Engineer & Workflow Architect",
       "url": "https://yevdan.com",
       "sameAs": [
         "https://github.com/yevdan",
@@ -82,39 +82,125 @@ const schemaOrg = {
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords.join(', ')} />
     <meta name="author" content="Yevhen Danyleichenko" />
+    <meta name="theme-color" content="#090E1A" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={articleDate ? "article" : "website"} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={`${title} | yevdan.com`} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site || 'https://yevdan.com')} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={`${title} | yevdan.com`} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="twitter:image" content={new URL(ogImage, Astro.site || 'https://yevdan.com')} />
 
     <!-- Schema.org Microdata -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
 
-    <!-- Early Theme Script (prevents FOUC flicker) -->
+    <!-- Default Theme Setup -->
     <script is:inline>
+      // Enforce dark mode by default with #090E1A slate palette and sync color-scheme meta
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'light') {
         document.documentElement.classList.remove('dark');
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'light');
       } else {
         document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'dark');
       }
     </script>
+
+    <style is:global>
+      :root {
+        --mouse-x: 50%;
+        --mouse-y: 50%;
+      }
+
+      /* Standard Scrollbar Properties */
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: #1e293b #090E1A;
+      }
+
+      /* Custom Glassmorphism Card Style */
+      .glass-card {
+        background: rgba(17, 25, 45, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(56, 189, 248, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.15);
+      }
+
+      /* Legacy fallback for WebKit browsers */
+      @supports not (scrollbar-color: auto) {
+        ::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #090E1A;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #1e293b;
+          border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #334155;
+        }
+      }
+    </style>
   </head>
-  <body class="min-h-screen bg-white text-zinc-900 dark:bg-dark-bg dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-500 transition-colors">
+  <body class="min-h-screen bg-[#090E1A] text-[#F8FAFC] antialiased selection:bg-[#38BDF8]/20 selection:text-[#38BDF8] transition-colors relative overflow-x-hidden font-sans">
+    
+    <!-- CURSOR SPOTLIGHT EFFECT ("Floating Glow Bubble") -->
+    <div
+      id="cursor-spotlight"
+      class="fixed inset-0 pointer-events-none z-30 transition-opacity duration-300"
+      style="background: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.11), transparent 80%);"
+    ></div>
+
     <Navbar />
-    <main>
+    
+    <main class="relative z-10">
       <slot />
     </main>
+
     <Footer />
+
+    <!-- Cursor Spotlight Tracker Script -->
+    <script is:inline>
+      (function() {
+        let ticking = false;
+        let lastX = '50%';
+        let lastY = '50%';
+
+        function onMouseMove(e) {
+          lastX = e.clientX + 'px';
+          lastY = e.clientY + 'px';
+
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              document.documentElement.style.setProperty('--mouse-x', lastX);
+              document.documentElement.style.setProperty('--mouse-y', lastY);
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
+      })();
+    </script>
   </body>
 </html>

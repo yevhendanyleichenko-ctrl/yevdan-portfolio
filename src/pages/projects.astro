@@ -1,0 +1,181 @@
+---
+// projects.astro - Full Catalog of Automation Case Studies & Industry Filter
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projectsData from '../data/projects.json';
+
+const filterTabs = [
+  { id: 'All', label: 'All Workflows' },
+  { id: 'HR & Recruiting', label: 'HR & Recruiting' },
+  { id: 'Real Estate', label: 'Real Estate' },
+  { id: 'Tourism & Hospitality', label: 'Tourism & Hospitality' },
+  { id: 'Sales & CRM', label: 'Sales & CRM' },
+  { id: 'AI Agents', label: 'AI Agents' }
+];
+---
+
+<Layout
+  title="Projects & Workflows by Industry | Yevhen Danyleichenko"
+  description="Explore production automation blueprints, visual workflow pipelines, and quantified ROI results categorized by industry: HR, Real Estate, Tourism, Sales & CRM, and AI Agents."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-12">
+    <!-- Page Header -->
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium bg-sky-500/10 text-[#38BDF8] border border-sky-500/20">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
+        <span>Architecture Catalog</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+        Automation Workflows by Industry
+      </h1>
+      
+      <p class="text-[#94A3B8] text-base sm:text-lg leading-relaxed">
+        Production-grade pipelines engineered with self-hosted n8n, OpenAI, Claude, and enterprise CRMs. Filter by industry sector to inspect architectures, logic pipelines, and verified ROI.
+      </p>
+    </div>
+
+    <!-- Interactive Industry Filter Tabs -->
+    {projectsData.length > 0 && (
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="industry-filter-bar">
+          {filterTabs.map((tab, idx) => (
+            <button
+              type="button"
+              data-filter={tab.id}
+              class={`filter-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono transition-all whitespace-nowrap cursor-pointer ${
+                idx === 0
+                  ? 'bg-[#38BDF8] text-[#090E1A] font-bold shadow-md shadow-sky-500/20 active-tab'
+                  : 'glass-card text-[#94A3B8] hover:text-[#F8FAFC] hover:border-sky-400/30'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Live Counter Badge -->
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+          <span id="filter-count">Showing {projectsData.length} of {projectsData.length} workflows</span>
+          <span class="text-slate-500 hidden sm:inline">Click any blueprint to inspect technical nodes & logic</span>
+        </div>
+      </div>
+    )}
+
+    <!-- Projects Grid or Empty State -->
+    {projectsData.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-catalog">
+        {projectsData.map((project) => (
+          <div class="project-item-wrapper transition-all duration-300" data-industry={project.industry}>
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="glass-card p-12 sm:p-16 text-center rounded-3xl border border-white/10 space-y-4 max-w-2xl mx-auto">
+        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-3xl flex items-center justify-center mx-auto text-[#38BDF8]">
+          🛠️
+        </div>
+        <h2 class="text-2xl font-bold text-[#F8FAFC]">Workflows Being Curated</h2>
+        <p class="text-sm text-[#94A3B8] leading-relaxed">
+          Production case studies are being ingested, benchmarked, and sanitized directly from my self-hosted n8n environment. Each blueprint undergoes strict security checks and ROI verification before publication.
+        </p>
+        <p class="text-xs font-mono text-slate-500">
+          Check back shortly as new verified case studies will be published here gradually.
+        </p>
+        <div class="pt-4">
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all shadow-md active:scale-95"
+          >
+            <span>Request Custom Architecture Consultation</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    )}
+
+    <!-- Empty State Fallback -->
+    <div id="no-projects-message" class="hidden glass-card p-12 text-center rounded-2xl space-y-3">
+      <div class="text-3xl">🔍</div>
+      <h3 class="text-lg font-bold text-[#F8FAFC]">No workflows found for this industry</h3>
+      <p class="text-xs text-[#94A3B8]">Check back shortly or select another filter tab above.</p>
+    </div>
+
+    <!-- Bottom Consultation Banner -->
+    <div class="glass-card p-8 sm:p-10 rounded-3xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <h3 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+          Have a unique operational bottleneck in your industry?
+        </h3>
+        <p class="text-sm text-[#94A3B8] max-w-xl">
+          I design bespoke multi-agent workflows, API adapters, and database pipelines tailored to your exact stack and compliance boundaries.
+        </p>
+      </div>
+      <a
+        href="/#contact"
+        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all shadow-md shrink-0 active:scale-95"
+      >
+        <span>Request Custom Architecture</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Client-Side Dynamic Industry Filter Script -->
+  <script is:inline>
+    (function() {
+      const buttons = document.querySelectorAll('.filter-tab-btn');
+      const items = document.querySelectorAll('.project-item-wrapper');
+      const countEl = document.getElementById('filter-count');
+      const noResults = document.getElementById('no-projects-message');
+      const totalCount = items.length;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+
+          // Update active button classes
+          buttons.forEach((b) => {
+            b.classList.remove('bg-[#38BDF8]', 'text-[#090E1A]', 'font-bold', 'shadow-md', 'shadow-sky-500/20', 'active-tab');
+            b.classList.add('glass-card', 'text-[#94A3B8]');
+          });
+
+          btn.classList.add('bg-[#38BDF8]', 'text-[#090E1A]', 'font-bold', 'shadow-md', 'shadow-sky-500/20', 'active-tab');
+          btn.classList.remove('glass-card', 'text-[#94A3B8]');
+
+          // Filter project cards
+          let visibleCount = 0;
+
+          items.forEach((item) => {
+            const industry = item.getAttribute('data-industry');
+            if (selected === 'All' || industry === selected) {
+              item.classList.remove('hidden');
+              visibleCount++;
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+
+          // Update counter
+          if (countEl) {
+            countEl.textContent = `Showing ${visibleCount} of ${totalCount} workflows`;
+          }
+
+          // Show empty message if none match
+          if (noResults) {
+            if (visibleCount === 0) {
+              noResults.classList.remove('hidden');
+            } else {
+              noResults.classList.add('hidden');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</Layout>
