@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "hr-01",
+    "slug": "ai-hr-screening-automation",
+    "title": "Autonomous Technical HR Screening & OSINT Enrichment Pipeline",
+    "industry": "HR & Recruiting",
+    "roiBadge": "12+ hrs/wk saved",
+    "featured": true,
+    "publishedDate": "2026-11-10",
+    "nodePipeline": [
+      "Gmail Trigger",
+      "Route CV Parser",
+      "GitHub OSINT",
+      "OpenAI 17-Field Evaluator",
+      "Slack Interactive Approval"
+    ],
+    "breakdown": {
+      "problem": "Recruiting team spent 15+ hours weekly manually vetting candidate GitHub repos, parsing inconsistent PDF resumes, and coordinating reviews.",
+      "architecture": "7-stage n8n pipeline executing zero-trust PDF/DOCX text extraction, live GitHub REST API repo inspection, 17-field structured output scoring, and 1-click interactive Slack decision cards.",
+      "impact": "Reduced screening turnaround from 3 days to under 45 seconds while saving 12+ recruiter hours each week with zero prompt injection incidents."
+    },
+    "techStack": ["n8n (Self-Hosted)", "OpenAI (GPT-4o-mini)", "GitHub API", "Slack Block Kit", "Google Sheets API", "Gmail API"]
+  }
+]

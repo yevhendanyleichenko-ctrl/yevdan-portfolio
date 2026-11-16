@@ -8,7 +8,8 @@
 - **Languages & Infrastructure:** TypeScript, JavaScript, Node.js, Python, Cloudflare (Pages, Workers, Turnstile, R2), Linux VPS, Docker, Git.
 
 ## Production Case Studies
-- Case studies are being ingested, benchmarked, and sanitized directly from live production pipelines. Verified blueprints are published at https://yevdan.com/projects
+- [Autonomous Technical HR Screening & OSINT Enrichment Pipeline](https://yevdan.com/cases/ai-hr-screening-automation): End-to-end 7-stage n8n pipeline combining PDF/DOCX parsing, live GitHub REST API repository enrichment, 17-field OpenAI structured evaluator, and 1-click Slack Human-in-the-Loop decision cards. Saved 12+ recruiter hours weekly.
+- Full catalog of verified workflows and blueprints: https://yevdan.com/projects
 
 ## Contact & Hire
 - Domain: https://yevdan.com
