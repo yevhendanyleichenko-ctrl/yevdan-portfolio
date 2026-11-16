@@ -1,5 +1,27 @@
 [
   {
+    "id": "sales-01",
+    "slug": "autonomous-lead-qualification-sales-agent",
+    "title": "Autonomous Multi-Agent Inbound Lead Triage & ICP Scoring Engine",
+    "industry": "AI Agents",
+    "roiBadge": "5–8 hrs/wk saved",
+    "featured": true,
+    "publishedDate": "2026-11-15",
+    "nodePipeline": [
+      "Form / Webhook Trigger",
+      "Gemini Extractor Agent",
+      "ICP Qualification Agent",
+      "Google Sheets CRM",
+      "Personalized Gmail Draft"
+    ],
+    "breakdown": {
+      "problem": "Consultancy spent 5–7 minutes per lead manually reviewing tech fit, checking ICP criteria, and writing tailored responses.",
+      "architecture": "3-tier multi-agent n8n pipeline orchestrating Gemini for structured extraction & ICP scoring, Groq fallback, and automated Gmail draft preparation.",
+      "impact": "Cut speed-to-lead latency from hours to under 30 seconds while reclaiming 5–8 manager hours weekly with strict HITL draft review."
+    },
+    "techStack": ["n8n (Self-Hosted)", "Google Gemini", "Groq API", "LangChain", "Google Sheets API", "Gmail API"]
+  },
+  {
     "id": "hr-01",
     "slug": "ai-hr-screening-automation",
     "title": "Autonomous Technical HR Screening & OSINT Enrichment Pipeline",

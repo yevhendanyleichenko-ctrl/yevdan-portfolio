@@ -8,6 +8,7 @@
 - **Languages & Infrastructure:** TypeScript, JavaScript, Node.js, Python, Cloudflare (Pages, Workers, Turnstile, R2), Linux VPS, Docker, Git.
 
 ## Production Case Studies
+- [Autonomous Multi-Agent Inbound Lead Triage & ICP Scoring Engine](https://yevdan.com/cases/autonomous-lead-qualification-sales-agent): 3-tier multi-agent n8n pipeline powered by Google Gemini, Groq failover, and LangChain agents that parses inbound inquiries, scores against ICP benchmarks, synchronizes CRM ledgers, and prepares personalized Gmail drafts in < 30 seconds. Reclaimed 5–8 manager hours weekly.
 - [Autonomous Technical HR Screening & OSINT Enrichment Pipeline](https://yevdan.com/cases/ai-hr-screening-automation): End-to-end 7-stage n8n pipeline combining PDF/DOCX parsing, live GitHub REST API repository enrichment, 17-field OpenAI structured evaluator, and 1-click Slack Human-in-the-Loop decision cards. Saved 12+ recruiter hours weekly.
 - Full catalog of verified workflows and blueprints: https://yevdan.com/projects
 
