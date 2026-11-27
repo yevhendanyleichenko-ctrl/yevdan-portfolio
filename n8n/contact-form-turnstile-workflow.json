@@ -1,0 +1,361 @@
+{
+  "name": "yevdan.com Contact Form — Cloudflare Turnstile Verification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "yevdan-contact",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "id": "webhook-trigger",
+      "name": "Webhook - Contact Form",
+      "webhookId": "yevdan-contact"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "honeypot-empty",
+              "leftValue": "={{ $json.body.website_url || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "token-present",
+              "leftValue": "={{ $json.body.turnstileToken || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "name-present",
+              "leftValue": "={{ $json.body.name || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "email-present",
+              "leftValue": "={{ $json.body.email || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "message-present",
+              "leftValue": "={{ $json.body.message || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "id": "honeypot-guard",
+      "name": "Honeypot & Payload Guard"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"rejected\",\n  \"error\": \"Bot detected via honeypot or missing required payload\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        460
+      ],
+      "id": "respond-guard-rejected",
+      "name": "Respond 400 — Guard Rejection"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "secret",
+              "value": "={{ $vars.TURNSTILE_SECRET_KEY }}"
+            },
+            {
+              "name": "response",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.turnstileToken }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        200
+      ],
+      "id": "turnstile-siteverify",
+      "name": "Cloudflare Turnstile Verification"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "is-turnstile-verified",
+              "leftValue": "={{ $json.success }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        920,
+        200
+      ],
+      "id": "verification-check",
+      "name": "Is Turnstile Valid?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"verification_failed\",\n  \"error\": \"Cloudflare Turnstile verification failed (bot detected)\"\n}",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1160,
+        360
+      ],
+      "id": "respond-turnstile-failed",
+      "name": "Respond 403 — Verification Failed"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "lead-name",
+              "name": "lead_name",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-email",
+              "name": "lead_email",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-type",
+              "name": "project_type",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.project_type || 'Unspecified' }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-message",
+              "name": "message",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.message }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-submitted-at",
+              "name": "submitted_at",
+              "value": "={{ $('Webhook - Contact Form').item.json.body.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "telegram-text",
+              "name": "formatted_alert",
+              "value": "=📬 *New Portfolio Lead (yevdan.com)*\n\n👤 *Name:* {{ $('Webhook - Contact Form').item.json.body.name }}\n📧 *Email:* {{ $('Webhook - Contact Form').item.json.body.email }}\n📌 *Project Type:* {{ $('Webhook - Contact Form').item.json.body.project_type || 'Unspecified' }}\n🕒 *Time:* {{ $('Webhook - Contact Form').item.json.body.submittedAt }}\n\n💬 *Message:*\n{{ $('Webhook - Contact Form').item.json.body.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        80
+      ],
+      "id": "format-lead-summary",
+      "name": "Format Lead Summary"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.formatted_alert }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1400,
+        80
+      ],
+      "id": "telegram-notification",
+      "name": "Telegram Notification (Placeholder)",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"ok\",\n  \"message\": \"Lead verified and dispatched successfully\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1640,
+        80
+      ],
+      "id": "respond-success",
+      "name": "Respond 200 — OK"
+    }
+  ],
+  "connections": {
+    "Webhook - Contact Form": {
+      "main": [
+        [
+          {
+            "node": "Honeypot & Payload Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Honeypot & Payload Guard": {
+      "main": [
+        [
+          {
+            "node": "Cloudflare Turnstile Verification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 — Guard Rejection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cloudflare Turnstile Verification": {
+      "main": [
+        [
+          {
+            "node": "Is Turnstile Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Turnstile Valid?": {
+      "main": [
+        [
+          {
+            "node": "Format Lead Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 403 — Verification Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Lead Summary": {
+      "main": [
+        [
+          {
+            "node": "Telegram Notification (Placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Notification (Placeholder)": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 — OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

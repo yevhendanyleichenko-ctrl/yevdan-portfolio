@@ -1,22 +1,25 @@
 ---
 // insights/[slug].astro
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import insightsData from '../../data/insights.json';
 
 export async function getStaticPaths() {
-  return insightsData.map((article) => ({
+  const insights = await getCollection('insights');
+  return insights.map((article) => ({
     params: { slug: article.slug },
     props: { article },
   }));
 }
 
 const { article } = Astro.props;
+const { data } = article;
+const { Content } = await article.render();
 ---
 
 <Layout
-  title={`${article.title} | Yevhen Danyleichenko`}
-  description={article.excerpt}
-  articleDate={article.publishedAt}
+  title={`${data.seoTitle || data.title} | Yevhen Danyleichenko`}
+  description={data.metaDescription || data.excerpt}
+  articleDate={data.publishedAt}
 >
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-10">
     <!-- Breadcrumb -->
@@ -36,19 +39,19 @@ const { article } = Astro.props;
     <header class="space-y-5">
       <div class="flex items-center gap-3 flex-wrap text-xs font-mono">
         <span class="px-3 py-1 rounded-full bg-sky-500/10 text-[#38BDF8] border border-sky-500/20 font-semibold">
-          {article.category}
+          {data.category}
         </span>
-        <span class="text-slate-400">{article.publishedAt}</span>
+        <span class="text-slate-400">{data.publishedAt}</span>
         <span class="text-slate-600">•</span>
-        <span class="text-slate-400">{article.readTime}</span>
+        <span class="text-slate-400">{data.readTime}</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
-        {article.title}
+        {data.title}
       </h1>
 
       <p class="text-lg text-[#94A3B8] leading-relaxed">
-        {article.excerpt}
+        {data.excerpt}
       </p>
 
       <!-- Author Card -->
@@ -60,12 +63,12 @@ const { article } = Astro.props;
             class="w-10 h-10 rounded-full object-cover object-top border border-sky-400/40"
           />
           <div>
-            <div class="text-xs font-semibold text-[#F8FAFC]">{article.author}</div>
+            <div class="text-xs font-semibold text-[#F8FAFC]">{data.author}</div>
             <div class="text-[11px] font-mono text-slate-400">AI Automation Engineer & Workflow Architect</div>
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5 hidden sm:flex">
-          {article.tags.map((t) => (
+          {data.tags.map((t) => (
             <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
               #{t}
             </span>
@@ -74,28 +77,33 @@ const { article } = Astro.props;
       </div>
     </header>
 
+    <!-- Source URL Callout (if available) -->
+    {data.sourceUrl && (
+      <div class="px-4 py-3 rounded-xl bg-sky-500/5 border border-sky-500/20 flex items-center justify-between gap-3 text-xs font-mono">
+        <span class="text-slate-400 truncate">Original Source:</span>
+        <a
+          href={data.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#38BDF8] hover:underline flex items-center gap-1 shrink-0 font-medium"
+        >
+          <span>View Primary Article</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    )}
+
     <!-- Article Body -->
-    <div class="space-y-6 pt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-sans border-t border-white/10">
-      {article.content.map((block) => {
-        if (block.type === 'heading') {
-          return (
-            <h2 class="text-2xl font-bold text-[#F8FAFC] pt-6 tracking-tight">
-              {block.text}
-            </h2>
-          );
-        }
-        return (
-          <p class="text-slate-300 leading-relaxed">
-            {block.text}
-          </p>
-        );
-      })}
+    <div class="pt-6 border-t border-white/10 prose prose-invert prose-sky max-w-none text-slate-300 leading-relaxed font-sans prose-headings:text-[#F8FAFC] prose-headings:font-bold prose-h2:text-2xl prose-h2:tracking-tight prose-h3:text-xl prose-a:text-[#38BDF8] prose-code:text-[#38BDF8] prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
+      <Content />
     </div>
 
     <!-- Tags Row -->
     <div class="pt-8 border-t border-white/10 flex items-center gap-2 flex-wrap text-xs font-mono">
       <span class="text-slate-500">Filed under:</span>
-      {article.tags.map((t) => (
+      {data.tags.map((t) => (
         <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#38BDF8]">
           #{t}
         </span>

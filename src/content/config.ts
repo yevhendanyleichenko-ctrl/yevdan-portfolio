@@ -27,6 +27,23 @@ const casesCollection = defineCollection({
   }),
 });
 
+const insightsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
+    excerpt: z.string(),
+    category: z.string(),
+    publishedAt: z.string(),
+    readTime: z.string(),
+    author: z.string().default('Yevhen Danyleichenko'),
+    sourceUrl: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
 export const collections = {
   cases: casesCollection,
+  insights: insightsCollection,
 };

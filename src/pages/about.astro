@@ -7,58 +7,67 @@ const architecturalSteps = [
     step: "01",
     name: "Audit",
     tagline: "Bottleneck Discovery & API Mapping",
-    description: "Deep dive into your team's manual routines, SaaS sprawl, and data flows. I identify where human hours are leaked, evaluate API rate limits, audit data sanitization vulnerabilities, and define concrete ROI milestones before writing a single node.",
+    description: "I review your team's manual routines, software stack, and data flows. I locate time sinks, check API limits, and set concrete ROI targets before building.",
     deliverables: ["Process Bottleneck Map", "API Feasibility & Rate Limit Audit", "Zero-Trust Security Assessment", "Target ROI Projections"]
   },
   {
     step: "02",
     name: "Build",
     tagline: "Resilient Self-Hosted Pipelines & Guardrails",
-    description: "Constructing modular workflows in self-hosted n8n running on isolated Docker containers. Incorporating strict JSON schema validation, XML prompt fencing against adversarial prompt injections, and interactive Slack Block Kit gateways for Human-in-the-Loop oversight.",
+    description: "I build modular workflows in self-hosted n8n on Docker. Each pipeline uses JSON schema validation, XML prompt defenses, and interactive Slack cards for human approval.",
     deliverables: ["Modular n8n Workflow Blueprint", "Prompt Injection Defense Layer", "Interactive Slack Decision Cards", "Automated Error Triage & Telegram Alerts"]
   },
   {
     step: "03",
     name: "Handover",
     tagline: "Zero-Downtime Deployment & Team Enablement",
-    description: "Deploying production endpoints behind Cloudflare Tunnels with strict rate limiting. Providing comprehensive video walkthroughs, system diagrams, and interactive test harnesses so your team can confidently run, monitor, and scale the automation.",
+    description: "I deploy endpoints behind Cloudflare Tunnels with rate limits. I deliver system documentation, recorded walkthroughs, and test payloads so your team can operate the system independently.",
     deliverables: ["Full Architectural Documentation", "Video Walkthrough & Ops Guide", "Automated Test Payloads", "Ongoing Health Monitoring Handover"]
   }
 ];
 
 const timeline = [
   {
-    period: "2023 — Present",
+    period: "01/2022 — Present",
     role: "AI Automation Engineer & Workflow Architect",
-    company: "Independent Consultant / Remote B2B Specialist",
-    location: "Ireland (EU) 🇮🇪 • Remote Worldwide",
+    company: "Freelance / B2B Consultant",
+    location: "Clonmel, Ireland (EU) • Remote",
     points: [
-      "Architected autonomous n8n workflows, Voiceflow conversational agents, and multi-agent RAG systems for international B2B clients.",
-      "Engineered automated candidate evaluation pipelines saving 12+ recruiter hours weekly while strictly neutralizing resume prompt injections.",
-      "Synchronized high-volume enterprise CRM records across HubSpot, Pipedrive, and SmartSuite with custom collision prevention logic.",
-      "Self-hosted secure n8n instances on Linux VPS infrastructure behind Cloudflare Zero Trust Tunnels."
+      "Architected and deployed custom AI agent pipelines in n8n (including automated HR candidate screening with GitHub OSINT enrichment, prompt-injection guards, and interactive Slack Block Kit approval flows, alongside B2B Sales & Support agents).",
+      "Engineered AI-powered voice and text consultation agents using OpenAI API, Anthropic, ElevenLabs, Whisper, and Voiceflow to automate inbound customer booking, qualification, and pre-sales operations.",
+      "Built end-to-end automated content generation, data sanitization, and multi-channel publishing pipelines across LinkedIn, X (Twitter), Telegram, and Instagram.",
+      "Designed and integrated relational databases and CRM workflows in HubSpot, Pipedrive, ActiveCampaign, Airtable, and SmartSuite via custom REST APIs, Webhooks, and WebSockets."
     ]
   },
   {
-    period: "2021 — 2023",
-    role: "Marketing & CRM Automation Specialist",
-    company: "B2B Growth & Ops Consultancy",
+    period: "01/2025 — Present",
+    role: "AI Automation Technical Mentor & Curriculum Advisor",
+    company: "Tech & Automation Education",
     location: "Remote",
     points: [
-      "Engineered complex lifecycle marketing sequences, lead scoring models, and behavioral triggers across ActiveCampaign, HubSpot, and Zapier.",
-      "Built relational Airtable & SmartSuite operational databases managing thousands of customer pipelines and partner relationships.",
-      "Reduced inbound lead qualification latency from 12+ hours to under 3 minutes via automated webhook listeners."
+      "Provide expert technical mentorship and architecture code reviews on complex AI automation workflows, API error handling, and low-code integration strategies.",
+      "Devised technical curricula focused on practical Generative AI implementation, LLM agent orchestration, and business process optimization.",
+      "Guided engineering students through the troubleshooting and deployment of production-grade multi-platform automation systems."
     ]
   },
   {
-    period: "Education & Certifications",
-    role: "Master’s Degree in Automation (Irish NFQ Level 9 Equivalent)",
-    company: "Higher Educational Institution",
-    location: "Recognised under Irish National Framework of Qualifications (NFQ Level 9)",
+    period: "2009 — 2013",
+    role: "Master’s Degree in Automation",
+    badge: "Irish NFQ Level 9",
+    company: "Kremenchuk National University",
+    location: "Irish NFQ Level 9 Recognised",
     points: [
-      "Specialized in automated control systems, computer logic, data structures, and deterministic state architectures.",
-      "Certified Marketing & CRM Automation Specialist (2025).",
-      "Continuous deep technical focus on AI Agent Protocols (MCP), LLM Security Guardrails, and Docker Infrastructure."
+      "Formally evaluated and recognized under the Irish National Framework of Qualifications (NFQ Level 9 Master's Degree).",
+      "Specialized in automated control systems, computer logic, data structures, and deterministic state architectures."
+    ]
+  },
+  {
+    period: "2025",
+    role: "Professional Certification in Marketing & CRM Automation",
+    company: "Marketing Automation School",
+    location: "Certified Credential",
+    points: [
+      "Advanced credential in lifecycle marketing architectures, CRM data schema design, lead scoring models, and webhook integration resilience."
     ]
   }
 ];
@@ -102,7 +111,7 @@ const timeline = [
         </p>
 
         <p class="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-          I design and implement deterministic, high-security automation pipelines and AI agents for founders, operations leaders, and fast-moving teams. My background combines deep academic training in computer automation with over three years of production experience orchestrating n8n, LLM APIs, and relational CRM systems.
+          I build secure automation pipelines and AI agents for founders and operations teams. I hold a recognized Level 9 Master's degree in Automation and bring over 4 years of production experience with self-hosted n8n, LLM APIs, and relational CRMs.
         </p>
 
         <!-- Quick Info & Action Buttons -->
@@ -202,8 +211,15 @@ const timeline = [
           <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-4">
               <div>
-                <h3 class="text-lg sm:text-xl font-bold text-[#F8FAFC]">{entry.role}</h3>
-                <div class="text-xs sm:text-sm font-mono text-[#38BDF8]">{entry.company}</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg sm:text-xl font-bold text-[#F8FAFC]">{entry.role}</h3>
+                  {entry.badge && (
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      {entry.badge}
+                    </span>
+                  )}
+                </div>
+                <div class="text-xs sm:text-sm font-mono text-[#38BDF8] mt-0.5">{entry.company}</div>
               </div>
               <div class="text-xs font-mono text-slate-400 sm:text-right">
                 <div class="text-[#2DD4BF] font-semibold">{entry.period}</div>
@@ -227,10 +243,10 @@ const timeline = [
     <!-- 4. BOTTOM DOWNLOAD & CONTACT ACTION -->
     <section class="glass-card p-8 sm:p-10 rounded-3xl border border-sky-500/30 text-center space-y-4">
       <h3 class="text-2xl font-bold text-[#F8FAFC]">
-        Need a verified AI Automation Engineer for your roadmap?
+        Need an AI Automation Engineer for your roadmap?
       </h3>
       <p class="text-sm text-[#94A3B8] max-w-xl mx-auto">
-        Available for full-time roles, contract workflow engineering, and bespoke process architecture audits.
+        Available for full-time roles, contract engineering, and workflow audits.
       </p>
       <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a

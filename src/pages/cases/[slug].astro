@@ -79,22 +79,8 @@ const { Content } = await caseItem.render();
       {data.clientContext}
     </div>
 
-    <!-- Tech Stack Pill Row -->
-    <div class="p-5 rounded-2xl glass-card space-y-2">
-      <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 block">
-        Architecture Tech Stack:
-      </span>
-      <div class="flex flex-wrap gap-2">
-        {data.techStack.map((tech) => (
-          <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-mono font-medium text-slate-300 bg-white/5 border border-white/10">
-            {tech}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- Production Workflow Canvas Architecture Screenshot (if heroDiagram exists) -->
-    {data.heroDiagram && (
+    <!-- Production Workflow Canvas Architecture Screenshot + Seamless Attached Tech Stack -->
+    {data.heroDiagram ? (
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#38BDF8] flex items-center gap-2">
@@ -111,17 +97,46 @@ const { Content } = await caseItem.render();
           </a>
         </div>
 
-        <div class="group relative rounded-2xl overflow-hidden glass-card border border-white/10 hover:border-[#38BDF8]/40 transition-all shadow-xl bg-[#090E1A]">
+        <!-- Unified Container: Canvas on top, Tech Stack seamlessly docked directly below without gap -->
+        <div class="rounded-2xl overflow-hidden glass-card border border-white/10 hover:border-[#38BDF8]/40 transition-all shadow-xl bg-[#090E1A]">
           <a href={data.heroDiagram} target="_blank" rel="noopener noreferrer" class="block cursor-zoom-in">
             <img
               src={data.heroDiagram}
               alt={`${data.title} — n8n Workflow Architecture Canvas`}
               width="1400"
               height="700"
-              class="w-full h-auto object-cover rounded-xl"
+              class="w-full h-auto object-cover"
               loading="eager"
             />
           </a>
+
+          <!-- Attached Tech Stack Bar (Zero space, connected to bottom of screenshot) -->
+          <div class="p-4 sm:p-5 border-t border-white/10 bg-[rgba(11,19,43,0.85)] backdrop-blur-md flex flex-col sm:flex-row sm:items-center gap-3">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 shrink-0">
+              Architecture Tech Stack:
+            </span>
+            <div class="flex flex-wrap gap-2">
+              {data.techStack.map((tech) => (
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-medium text-slate-300 bg-white/5 border border-white/10">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ) : (
+      <!-- Fallback if no hero diagram -->
+      <div class="p-5 rounded-2xl glass-card space-y-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 block">
+          Architecture Tech Stack:
+        </span>
+        <div class="flex flex-wrap gap-2">
+          {data.techStack.map((tech) => (
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-mono font-medium text-slate-300 bg-white/5 border border-white/10">
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
     )}
@@ -144,7 +159,7 @@ const { Content } = await caseItem.render();
       </div>
     )}
 
-    <!-- Rendered Markdown Body with Tailwind Typography -->
+    <!-- Rendered Markdown Body with Enhanced Tailwind Typography & Colored Table Columns -->
     <div class="prose prose-invert max-w-none
       prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#F8FAFC]
       prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-5 prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-3
@@ -152,8 +167,15 @@ const { Content } = await caseItem.render();
       prose-p:text-[#94A3B8] prose-p:leading-relaxed prose-p:mb-4
       prose-ul:my-5 prose-ul:list-disc prose-ul:pl-6 prose-li:text-[#94A3B8] prose-li:my-1.5
       prose-ol:my-5 prose-ol:list-decimal prose-ol:pl-6 prose-li:text-[#94A3B8] prose-li:my-1.5
-      prose-blockquote:border-l-4 prose-blockquote:border-[#38BDF8] prose-blockquote:bg-white/[0.03] prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:text-slate-300 prose-blockquote:my-6
-      prose-table:w-full prose-table:my-8 prose-th:text-[#F8FAFC] prose-th:border-b prose-th:border-white/20 prose-th:p-3 prose-th:text-left prose-td:border-b prose-td:border-white/10 prose-td:p-3 prose-td:text-[#94A3B8]
+      prose-blockquote:border-l-4 prose-blockquote:border-[#38BDF8] prose-blockquote:bg-white/[0.03] prose-blockquote:p-5 prose-blockquote:rounded-r-2xl prose-blockquote:text-slate-300 prose-blockquote:my-8
+      prose-table:w-full prose-table:my-8 prose-table:rounded-xl prose-table:overflow-hidden prose-table:border prose-table:border-white/10
+      [&_thead]:bg-white/[0.06]
+      prose-th:text-[#F8FAFC] prose-th:p-3.5 prose-th:text-left prose-th:border-b prose-th:border-white/20
+      [&_th:nth-child(2)]:text-rose-300 [&_th:nth-child(3)]:text-[#2DD4BF]
+      prose-td:border-b prose-td:border-white/10 prose-td:p-3.5 prose-td:text-[#94A3B8]
+      [&_td:nth-child(2)]:text-rose-300/90 [&_td:nth-child(2)]:bg-rose-500/[0.03]
+      [&_td:nth-child(3)]:text-[#2DD4BF] [&_td:nth-child(3)]:font-semibold [&_td:nth-child(3)]:bg-teal-500/[0.05]
+      [&_td:nth-child(4)]:text-slate-200 [&_td:nth-child(4)]:font-medium
       prose-a:text-[#38BDF8] hover:prose-a:underline
       prose-hr:border-white/10 prose-hr:my-10
       prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#0B132B]">
@@ -183,21 +205,33 @@ const { Content } = await caseItem.render();
       </section>
     )}
 
-    <!-- CTA Card -->
-    <div class="p-8 sm:p-10 rounded-3xl glass-card border border-sky-500/30 text-center space-y-4">
-      <h3 class="text-2xl font-bold text-[#F8FAFC]">
-        Want a similar automated system for your workflow?
+    <!-- CTA Card (High-Converting with Loss-Aversion Trigger) -->
+    <div class="p-8 sm:p-12 rounded-3xl glass-card border border-sky-500/30 text-center space-y-5 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl -z-10"></div>
+      
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
+        <span>⏱️ Stop Leaking Team Bandwidth</span>
+      </div>
+
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight max-w-2xl mx-auto leading-tight">
+        How many hours did your team spend on manual qualification & triage this week?
       </h3>
-      <p class="text-sm text-[#94A3B8] max-w-xl mx-auto">
-        I can audit your manual processes and build a production-ready, self-healing pipeline tailored to your team.
+      <p class="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto leading-relaxed">
+        Every hour spent copying data between CRMs, sorting inbound resumes, or writing routine intro emails is an hour lost from closing high-ticket deals. Let's eliminate the bottleneck.
       </p>
-      <div class="pt-2">
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a
           href="/#contact"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 text-sm shadow-md transition-all active:scale-95"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 text-sm shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all active:scale-95"
         >
-          <span>Discuss Your Architecture</span>
+          <span>Book a Free Automation Audit</span>
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a
+          href="/projects"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-[#F8FAFC] bg-white/5 hover:bg-white/10 border border-white/10 text-sm transition-all"
+        >
+          <span>Explore All Workflows</span>
         </a>
       </div>
     </div>

@@ -24,3 +24,7 @@ yarn-error.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local-only & Private Context
+local-archive/
+.agents/private-rules.md

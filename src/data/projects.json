@@ -2,44 +2,44 @@
   {
     "id": "sales-01",
     "slug": "autonomous-lead-qualification-sales-agent",
-    "title": "Autonomous Multi-Agent Inbound Lead Triage & ICP Scoring Engine",
+    "title": "AI Inbound Sales Agent: Instant Lead Qualification & Personalized Drafts",
     "industry": "AI Agents",
     "roiBadge": "5–8 hrs/wk saved",
     "featured": true,
     "publishedDate": "2026-11-15",
     "nodePipeline": [
-      "Form / Webhook Trigger",
-      "Gemini Extractor Agent",
-      "ICP Qualification Agent",
-      "Google Sheets CRM",
+      "Inbound Lead Trigger",
+      "Lead Parameter Extractor",
+      "ICP Qualification Evaluator",
+      "CRM Ledger Sync",
       "Personalized Gmail Draft"
     ],
     "breakdown": {
-      "problem": "Consultancy spent 5–7 minutes per lead manually reviewing tech fit, checking ICP criteria, and writing tailored responses.",
-      "architecture": "3-tier multi-agent n8n pipeline orchestrating Gemini for structured extraction & ICP scoring, Groq fallback, and automated Gmail draft preparation.",
-      "impact": "Cut speed-to-lead latency from hours to under 30 seconds while reclaiming 5–8 manager hours weekly with strict HITL draft review."
+      "problem": "Consultancy spent 5–7 minutes per inbound lead manually vetting project fit, researching companies, and drafting responses.",
+      "architecture": "An n8n pipeline evaluates incoming leads against Ideal Customer Profile (ICP) rules and generates pre-filled Gmail drafts for 1-click review.",
+      "impact": "Cuts speed-to-lead to under 30 seconds. Saves 5 to 8 manager hours weekly with zero risk of unapproved outreach."
     },
-    "techStack": ["n8n (Self-Hosted)", "Google Gemini", "Groq API", "LangChain", "Google Sheets API", "Gmail API"]
+    "techStack": ["n8n (Self-Hosted)", "Google Gemini", "Groq API", "Google Sheets API", "Gmail API"]
   },
   {
     "id": "hr-01",
     "slug": "ai-hr-screening-automation",
-    "title": "Autonomous Technical HR Screening & OSINT Enrichment Pipeline",
+    "title": "AI Candidate Screening: From Inbound CV to Interview in 45 Seconds",
     "industry": "HR & Recruiting",
     "roiBadge": "12+ hrs/wk saved",
     "featured": true,
     "publishedDate": "2026-11-10",
     "nodePipeline": [
-      "Gmail Trigger",
-      "Route CV Parser",
-      "GitHub OSINT",
-      "OpenAI 17-Field Evaluator",
-      "Slack Interactive Approval"
+      "Inbound CV Trigger",
+      "Smart Resume Parser",
+      "GitHub Code Verification",
+      "Skills & Fit Evaluator",
+      "1-Click Slack Approval"
     ],
     "breakdown": {
       "problem": "Recruiting team spent 15+ hours weekly manually vetting candidate GitHub repos, parsing inconsistent PDF resumes, and coordinating reviews.",
-      "architecture": "7-stage n8n pipeline executing zero-trust PDF/DOCX text extraction, live GitHub REST API repo inspection, 17-field structured output scoring, and 1-click interactive Slack decision cards.",
-      "impact": "Reduced screening turnaround from 3 days to under 45 seconds while saving 12+ recruiter hours each week with zero prompt injection incidents."
+      "architecture": "An automated pipeline parses incoming resumes, verifies GitHub activity, scores applicant fit, and delivers 1-click Slack decision cards.",
+      "impact": "Cuts screening turnaround from 3 days to under 45 seconds. Saves 12+ recruiter hours each week with zero prompt injection incidents."
     },
     "techStack": ["n8n (Self-Hosted)", "OpenAI (GPT-4o-mini)", "GitHub API", "Slack Block Kit", "Google Sheets API", "Gmail API"]
   }

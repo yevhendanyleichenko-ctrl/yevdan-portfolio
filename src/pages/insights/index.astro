@@ -1,11 +1,18 @@
 ---
 // insights/index.astro - AI & Automation News Feed
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import insightsData from '../../data/insights.json';
+
+const allInsights = await getCollection('insights');
+const sortedInsights = allInsights.sort((a, b) => {
+  const dateA = Date.parse(a.data.publishedAt) || 0;
+  const dateB = Date.parse(b.data.publishedAt) || 0;
+  return dateB - dateA;
+});
 
 const categories = [
   'All',
-  ...Array.from(new Set(insightsData.map((i) => i.category)))
+  ...Array.from(new Set(sortedInsights.map((i) => i.data.category)))
 ];
 ---
 
@@ -49,40 +56,40 @@ const categories = [
 
     <!-- Articles Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="insights-grid">
-      {insightsData.map((article) => (
+      {sortedInsights.map((article) => (
         <article
           class="insight-card-wrapper glass-card p-7 sm:p-8 rounded-2xl flex flex-col justify-between space-y-5 transition-all duration-300 group"
-          data-category={article.category}
+          data-category={article.data.category}
         >
           <div class="space-y-4">
             <!-- Header Badges -->
             <div class="flex items-center justify-between gap-3 text-xs font-mono">
               <span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-[#38BDF8] border border-sky-500/20 font-medium">
-                {article.category}
+                {article.data.category}
               </span>
               <span class="text-slate-400 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                {article.readTime}
+                {article.data.readTime}
               </span>
             </div>
 
             <!-- Title -->
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">
               <a href={`/insights/${article.slug}`}>
-                {article.title}
+                {article.data.title}
               </a>
             </h2>
 
             <!-- Excerpt -->
             <p class="text-sm text-[#94A3B8] leading-relaxed line-clamp-3">
-              {article.excerpt}
+              {article.data.excerpt}
             </p>
 
             <!-- Tags -->
             <div class="flex flex-wrap gap-1.5 pt-1">
-              {article.tags.map((tag) => (
+              {article.data.tags.map((tag) => (
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono text-slate-400 bg-white/5 border border-white/10">
                   #{tag}
                 </span>
@@ -92,7 +99,7 @@ const categories = [
 
           <!-- Footer -->
           <div class="pt-5 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-            <span class="text-slate-500">{article.publishedAt}</span>
+            <span class="text-slate-500">{article.data.publishedAt}</span>
             <a
               href={`/insights/${article.slug}`}
               class="inline-flex items-center gap-1 text-[#38BDF8] group-hover:text-sky-300 font-semibold transition-colors"

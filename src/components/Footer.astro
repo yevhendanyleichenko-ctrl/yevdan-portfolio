@@ -44,22 +44,6 @@
             </span>
             <a href="https://github.com/yevdan" target="_blank" rel="noopener noreferrer" class="hover:text-[#38BDF8] transition-colors font-medium text-slate-300">github.com/yevdan</a>
           </div>
-
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[rgba(17,25,45,0.85)] border border-white/10 flex items-center justify-center text-[#2DD4BF]">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            </span>
-            <span class="text-xs text-[#94A3B8]">Direct outreach via protected form (dispatched to Telegram & n8n pipeline)</span>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-xl border border-white/[0.08] bg-[rgba(17,25,45,0.6)] backdrop-blur-md text-xs space-y-1.5">
-          <div class="font-mono font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-            <span class="text-[#38BDF8]">⚡</span> Powered by Autonomous Multi-Agent Pipeline
-          </div>
-          <p class="text-[#94A3B8]">
-            Submissions are processed by a self-hosted n8n Sales Agent that parses specifications, evaluates ICP fit via Google Gemini, syncs to CRM, and drafts personalized follow-up proposals.
-          </p>
         </div>
       </div>
 
@@ -212,13 +196,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Coders Ninjas Style Glowing Brand Wordmark -->
-  <div class="border-t border-white/[0.05] py-12 text-center overflow-hidden select-none">
-    <span class="text-4xl sm:text-6xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-indigo-400 opacity-20 hover:opacity-40 transition-opacity duration-700">
-      YEVHEN DANYLEICHENKO
-    </span>
-  </div>
 </footer>
 
 <script is:inline>
@@ -233,7 +210,7 @@
         btn.disabled = true;
         btn.classList.add('opacity-75');
         status.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
-        status.textContent = 'Transmitting specification to n8n Sales Agent...';
+        status.textContent = 'Transmitting inquiry...';
 
         const formData = new FormData(form);
         const payload = {
@@ -257,7 +234,7 @@
           });
 
           if (res.ok) {
-            status.textContent = '✓ Inquiry received! Our autonomous intake agent is evaluating your request. A confirmation and discovery follow-up will arrive in your inbox shortly.';
+            status.textContent = '✓ Inquiry received! A confirmation and discovery follow-up will arrive in your inbox shortly.';
             status.classList.add('text-emerald-400');
             form.reset();
           } else {

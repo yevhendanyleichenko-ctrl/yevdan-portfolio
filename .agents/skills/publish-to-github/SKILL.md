@@ -56,4 +56,6 @@ Use this skill ONLY AFTER Yevhen has reviewed the case study / website changes a
 
 1. Report the successful commit hash and branch status to the user.
 2. Remind the user that Cloudflare Pages automatically detects the push and deploys the live version to `https://yevdan.com` within 30–60 seconds.
-3. Provide a direct link to the live case study URL.
+3. If this is the initial deployment or Cloudflare Pages is not yet connected:
+   - Guide the user through the **Section 8 Checklist from `AGENTS.md`** (Cloudflare Pages setup, Turnstile keys, and n8n secret insertion).
+4. Provide a direct link to the live case study URL.
