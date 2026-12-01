@@ -22,6 +22,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       budget?: string;
       deadline?: string;
       website?: string;
+      hp_field?: string;
+      website_url?: string;
       turnstileToken?: string;
       utm_source?: string;
       utm_medium?: string;
@@ -29,6 +31,14 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       referrer?: string;
       submittedAt?: string;
     };
+
+    const honeypot = (data.hp_field || data.website_url || '').trim();
+    if (honeypot) {
+      return new Response(JSON.stringify({ error: 'Submission rejected (bot guard triggered)' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
     const finalName = (data.name || '').trim();
     const finalEmail = (data.email || data.contact || '').trim();
@@ -45,15 +55,30 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       });
     }
 
-    // 1. Validate Cloudflare Turnstile if token is provided and secret is configured
-    if (env.TURNSTILE_SECRET_KEY && data.turnstileToken) {
+    // 1. Validate Cloudflare Turnstile strictly whenever TURNSTILE_SECRET_KEY is configured
+    const turnstileSecret = (env.TURNSTILE_SECRET_KEY || '').trim();
+    if (turnstileSecret && turnstileSecret !== 'your_turnstile_secret_key_here') {
+      const token = (data.turnstileToken || '').trim();
+      if (!token) {
+        return new Response(JSON.stringify({ error: 'Missing Turnstile verification token' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
+      const verifyBody = new URLSearchParams({
+        secret: turnstileSecret,
+        response: token,
+      });
+      const clientIp = request.headers.get('CF-Connecting-IP');
+      if (clientIp) {
+        verifyBody.set('remoteip', clientIp);
+      }
+
       const turnstileRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: data.turnstileToken,
-        }),
+        body: verifyBody,
       });
 
       const outcome = await turnstileRes.json() as { success: boolean };
@@ -89,6 +114,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       budget: finalBudget,
       deadline: finalDeadline,
       website: finalWebsite,
+      hp_field: '',
       utm_source: data.utm_source || 'direct',
       utm_medium: data.utm_medium || '',
       page: data.page || '/',
@@ -104,6 +130,10 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
 
     if (!n8nResponse.ok) {
       console.error('n8n webhook error response:', n8nResponse.status);
+      return new Response(JSON.stringify({ error: 'Upstream webhook delivery failed' }), {
+        status: 502,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
 
     return new Response(JSON.stringify({ success: true, message: 'Message forwarded to n8n' }), {

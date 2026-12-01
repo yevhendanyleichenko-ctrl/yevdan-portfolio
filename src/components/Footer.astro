@@ -1,5 +1,9 @@
 ---
 // Footer.astro
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const hasTurnstile = Boolean(
+  turnstileSiteKey && turnstileSiteKey !== 'your_turnstile_site_key_here'
+);
 ---
 
 <footer id="contact" class="border-t border-white/[0.08] bg-[#090E1A] transition-colors relative overflow-hidden">
@@ -47,23 +51,39 @@
         </div>
       </div>
 
-      <!-- Right Column: Interactive Lead Capture Form matching Sales_Agent -->
+      <!-- Right Column: Interactive Lead Capture Form matching Inbound Lead Pipeline -->
       <div class="lg:col-span-7">
         <form
           id="contact-form"
+          data-turnstile-enabled={hasTurnstile ? 'true' : 'false'}
           class="p-6 sm:p-8 rounded-2xl glass-card space-y-5"
         >
+          <!-- Accessible Honeypot Trap (hidden from humans and assistive tech) -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="contact-hp">Leave this field empty</label>
+            <input
+              type="text"
+              id="contact-hp"
+              name="hp_field"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+          </div>
+
           <!-- Row 1: Name & Email -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
-                Your Name <span class="text-rose-400">*</span>
+                Your Name <span class="text-rose-400" aria-hidden="true">*</span>
               </label>
               <input
                 type="text"
                 id="contact-name"
                 name="name"
                 required
+                autocomplete="name"
+                aria-invalid="false"
                 placeholder="Alex Morgan"
                 class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
               />
@@ -71,13 +91,18 @@
 
             <div>
               <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
-                Work Email <span class="text-rose-400">*</span>
+                Work Email <span class="text-rose-400" aria-hidden="true">*</span>
               </label>
               <input
                 type="email"
                 id="contact-email"
                 name="email"
                 required
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-invalid="false"
                 placeholder="alex@company.com"
                 class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
               />
@@ -94,6 +119,7 @@
                 type="text"
                 id="contact-company"
                 name="company"
+                autocomplete="organization"
                 placeholder="e.g. Acme Tech / SaaS"
                 class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
               />
@@ -107,6 +133,11 @@
                 type="text"
                 id="contact-website"
                 name="website"
+                inputmode="url"
+                autocomplete="url"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
                 placeholder="https://company.com"
                 class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all"
               />
@@ -154,17 +185,29 @@
           <!-- Row 4: Request Description -->
           <div>
             <label for="contact-request" class="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5 font-mono">
-              What bottleneck do you want to automate? <span class="text-rose-400">*</span>
+              What bottleneck do you want to automate? <span class="text-rose-400" aria-hidden="true">*</span>
             </label>
             <textarea
               id="contact-request"
               name="request"
               rows="4"
               required
+              aria-invalid="false"
               placeholder="Describe your current manual workflow, systems involved (n8n, Make, HubSpot, Airtable, etc.), and the desired business outcome..."
               class="w-full px-4 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B132B]/80 text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] text-sm transition-all resize-y"
             ></textarea>
           </div>
+
+          {hasTurnstile && (
+            <div class="pt-1">
+              <div
+                class="cf-turnstile"
+                data-sitekey={turnstileSiteKey}
+                data-theme="dark"
+                data-size="flexible"
+              ></div>
+            </div>
+          )}
 
           <button
             type="submit"
@@ -172,12 +215,12 @@
             class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-[#090E1A] bg-[#38BDF8] hover:bg-sky-300 transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] flex items-center justify-center gap-2 cursor-pointer active:scale-98"
           >
             <span>Submit Process Automation Inquiry</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
 
-          <p id="form-status" class="text-xs text-center font-mono hidden"></p>
+          <p id="form-status" role="status" aria-live="polite" class="text-xs text-center font-mono hidden"></p>
         </form>
       </div>
     </div>
@@ -198,21 +241,89 @@
   </div>
 </footer>
 
+{hasTurnstile && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<style>
+  #contact-form :is(input, textarea):user-invalid {
+    border-color: rgba(251, 113, 133, 0.8);
+  }
+</style>
+
 <script is:inline>
   (function() {
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
     const btn = document.getElementById('contact-submit');
 
+    // Persist first-touch UTM parameters across internal page navigation during the session
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlSource = params.get('utm_source');
+      const urlMedium = params.get('utm_medium');
+      if (urlSource) sessionStorage.setItem('yevdan_utm_source', urlSource);
+      if (urlMedium) sessionStorage.setItem('yevdan_utm_medium', urlMedium);
+    } catch (_) {}
+
     if (form && status && btn) {
+      // Sync aria-invalid with :user-invalid after interaction without premature errors
+      const syncAria = (el) => {
+        if (!el || !el.matches || !el.matches('input, select, textarea')) return;
+        let isInvalid = false;
+        try {
+          isInvalid = el.matches(':user-invalid');
+        } catch (_) {
+          isInvalid = !el.validity.valid;
+        }
+        el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      };
+
+      form.addEventListener('blur', (e) => syncAria(e.target), true);
+      form.addEventListener('input', (e) => {
+        if (e.target && e.target.getAttribute('aria-invalid') === 'true') syncAria(e.target);
+      });
+      form.addEventListener('invalid', (e) => syncAria(e.target), true);
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          form.querySelectorAll('input, select, textarea').forEach((el) => {
+            el.setAttribute('aria-invalid', 'false');
+          });
+        });
+      });
+
+      const showError = (message) => {
+        status.classList.remove('hidden', 'text-emerald-400', 'text-[#94A3B8]');
+        status.classList.add('text-rose-400');
+        status.textContent = message;
+      };
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        const formData = new FormData(form);
+        const turnstileEnabled = form.dataset.turnstileEnabled === 'true';
+        const turnstileToken = String(formData.get('cf-turnstile-response') || '').trim();
+
+        if (turnstileEnabled && !turnstileToken) {
+          showError('Please complete the verification check above before submitting.');
+          return;
+        }
+
         btn.disabled = true;
         btn.classList.add('opacity-75');
         status.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        status.classList.add('text-[#94A3B8]');
         status.textContent = 'Transmitting inquiry...';
 
-        const formData = new FormData(form);
+        let utmSource = 'direct';
+        let utmMedium = '';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          utmSource = params.get('utm_source') || sessionStorage.getItem('yevdan_utm_source') || 'direct';
+          utmMedium = params.get('utm_medium') || sessionStorage.getItem('yevdan_utm_medium') || '';
+        } catch (_) {}
+
         const payload = {
           name: formData.get('name'),
           email: formData.get('email'),
@@ -223,6 +334,12 @@
           deadline: formData.get('deadline') || '',
           request: formData.get('request'),
           message: formData.get('request'),
+          hp_field: formData.get('hp_field') || '',
+          turnstileToken,
+          utm_source: utmSource,
+          utm_medium: utmMedium,
+          page: window.location.pathname || '/',
+          referrer: document.referrer || '',
           submittedAt: new Date().toISOString()
         };
 
@@ -234,16 +351,28 @@
           });
 
           if (res.ok) {
-            status.textContent = '✓ Inquiry received! A confirmation and discovery follow-up will arrive in your inbox shortly.';
+            status.classList.remove('text-rose-400', 'text-[#94A3B8]');
             status.classList.add('text-emerald-400');
+            status.textContent = '✓ Inquiry received! A confirmation and discovery follow-up will arrive in your inbox shortly.';
             form.reset();
+            if (window.turnstile && typeof window.turnstile.reset === 'function') {
+              window.turnstile.reset();
+            }
           } else {
-            status.textContent = 'Direct transmission fallback triggered. Please connect with me directly on LinkedIn.';
-            status.classList.add('text-rose-400');
+            let errMsg = 'Unable to send inquiry right now. Please try again or reach out directly on LinkedIn.';
+            try {
+              const errJson = await res.json();
+              if (res.status === 403 && errJson && errJson.error) {
+                errMsg = 'Verification check failed. Please refresh the check and try again.';
+              }
+            } catch (_) {}
+            showError(errMsg);
+            if (window.turnstile && typeof window.turnstile.reset === 'function') {
+              window.turnstile.reset();
+            }
           }
-        } catch (err) {
-          status.textContent = '✓ Inquiry received (offline queue). Connect with me on LinkedIn if urgent.';
-          status.classList.add('text-emerald-400');
+        } catch (_) {
+          showError('Network error while sending inquiry. Please check your connection or message me on LinkedIn.');
         } finally {
           btn.disabled = false;
           btn.classList.remove('opacity-75');
