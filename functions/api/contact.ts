@@ -92,15 +92,17 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
 
     // 2. Forward payload to internal n8n webhook
     // Target URL configured in Cloudflare Pages environment variables, with default fallback
-    const targetWebhookUrl = env.N8N_WEBHOOK_URL || 'https://n8n.yevdan.com/webhook/portfolio-contact';
+    const rawWebhookUrl = (env.N8N_WEBHOOK_URL || '').replace(/^["']|["']$/g, '').trim();
+    const targetWebhookUrl = rawWebhookUrl || 'https://n8n.yevdan.com/webhook/portfolio-contact';
 
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'User-Agent': 'CloudflarePages-ContactProxy/1.0',
     };
 
-    if (env.N8N_WEBHOOK_SECRET) {
-      headers['Authorization'] = `Bearer ${env.N8N_WEBHOOK_SECRET}`;
+    const webhookSecret = (env.N8N_WEBHOOK_SECRET || '').replace(/^["']|["']$/g, '').trim();
+    if (webhookSecret && webhookSecret !== 'your_secret_bearer_token_here') {
+      headers['Authorization'] = `Bearer ${webhookSecret}`;
     }
 
     const payload = {
@@ -122,16 +124,32 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       submittedAt: data.submittedAt || new Date().toISOString(),
     };
 
-    const n8nResponse = await fetch(targetWebhookUrl, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(payload),
-    });
+    let n8nResponse: Response;
+    try {
+      n8nResponse = await fetch(targetWebhookUrl, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+      });
+    } catch (fetchErr: any) {
+      console.error('n8n fetch error:', fetchErr);
+      return new Response(JSON.stringify({
+        error: 'Upstream webhook unreachable',
+        details: fetchErr?.message || 'fetch failed',
+      }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
     if (!n8nResponse.ok) {
-      console.error('n8n webhook error response:', n8nResponse.status);
-      return new Response(JSON.stringify({ error: 'Upstream webhook delivery failed' }), {
-        status: 502,
+      const upstreamText = await n8nResponse.text().catch(() => '');
+      console.error('n8n webhook error response:', n8nResponse.status, upstreamText.slice(0, 200));
+      return new Response(JSON.stringify({
+        error: 'Upstream webhook delivery failed',
+        upstreamStatus: n8nResponse.status,
+      }), {
+        status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
     }
